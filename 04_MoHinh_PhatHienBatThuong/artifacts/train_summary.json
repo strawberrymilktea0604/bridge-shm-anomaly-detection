@@ -1,0 +1,105 @@
+{
+  "seed": 20261226,
+  "scaler": "standard",
+  "clip_for_ae_ocsvm": 6.0,
+  "device": "cuda",
+  "n_train_windows": 588,
+  "n_val_windows": 126,
+  "n_test_locked_windows": 826,
+  "subsets": {
+    "no_redundant": {
+      "n_features": 58,
+      "elapsed_s": 22.68,
+      "pca_n_components": 27,
+      "lw_shrinkage": 0.035451,
+      "ae_hidden_dims": [
+        32,
+        16,
+        8
+      ],
+      "ae_best_epoch": 207,
+      "ae_best_val_mse": 0.520063,
+      "thresholds_p99": {
+        "pca_t2": 61.42033,
+        "pca_q": 7.82969,
+        "pca_phi": 2.17648,
+        "mahalanobis": 9.58121,
+        "isoforest": 0.00747,
+        "ocsvm": 0.29511,
+        "autoencoder": 1.10924
+      },
+      "thresholds_p95": {
+        "pca_t2": 44.54743,
+        "pca_q": 4.76258,
+        "pca_phi": 1.96176,
+        "mahalanobis": 8.64518,
+        "isoforest": -0.02069,
+        "ocsvm": 0.10868,
+        "autoencoder": 0.9851
+      }
+    },
+    "no_cable_no_redundant": {
+      "n_features": 42,
+      "elapsed_s": 10.32,
+      "pca_n_components": 20,
+      "lw_shrinkage": 0.028532,
+      "ae_hidden_dims": [
+        24,
+        12,
+        6
+      ],
+      "ae_best_epoch": 130,
+      "ae_best_val_mse": 0.545415,
+      "thresholds_p99": {
+        "pca_t2": 49.86656,
+        "pca_q": 3.94709,
+        "pca_phi": 2.14325,
+        "mahalanobis": 8.31726,
+        "isoforest": 0.00463,
+        "ocsvm": 0.19609,
+        "autoencoder": 1.14117
+      },
+      "thresholds_p95": {
+        "pca_t2": 34.87326,
+        "pca_q": 3.39585,
+        "pca_phi": 1.65493,
+        "mahalanobis": 7.1185,
+        "isoforest": -0.02457,
+        "ocsvm": 0.07256,
+        "autoencoder": 1.00474
+      }
+    },
+    "traffic_invariant_no_redundant": {
+      "n_features": 29,
+      "elapsed_s": 18.21,
+      "pca_n_components": 18,
+      "lw_shrinkage": 0.064839,
+      "ae_hidden_dims": [
+        20,
+        10,
+        5
+      ],
+      "ae_best_epoch": 257,
+      "ae_best_val_mse": 0.573414,
+      "thresholds_p99": {
+        "pca_t2": 42.04505,
+        "pca_q": 3.98338,
+        "pca_phi": 2.3182,
+        "mahalanobis": 7.06569,
+        "isoforest": -0.0023,
+        "ocsvm": 0.35395,
+        "autoencoder": 1.14279
+      },
+      "thresholds_p95": {
+        "pca_t2": 37.31627,
+        "pca_q": 2.97294,
+        "pca_phi": 2.10284,
+        "mahalanobis": 6.78446,
+        "isoforest": -0.01941,
+        "ocsvm": 0.18444,
+        "autoencoder": 1.06326
+      }
+    }
+  },
+  "total_elapsed_s": 53.58
+}
