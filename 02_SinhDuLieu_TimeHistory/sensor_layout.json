@@ -1,0 +1,82 @@
+[
+  {
+    "name": "ax_T1_top",
+    "node": 2021,
+    "x_m": 120.0,
+    "y_m": 80.0,
+    "dof": "ux",
+    "desc": "Gia toc doc cau dinh thap T1 (x=120, y=80 m)"
+  },
+  {
+    "name": "ax_T2_top",
+    "node": 3021,
+    "x_m": 420.0,
+    "y_m": 80.0,
+    "dof": "ux",
+    "desc": "Gia toc doc cau dinh thap T2 (x=420, y=80 m)"
+  },
+  {
+    "name": "ay_main_1q",
+    "node": 1066,
+    "x_m": 195.0,
+    "y_m": 0.0,
+    "dof": "uy",
+    "desc": "Gia toc dung 1/4 nhip chinh (x=195 m, nut 1066)"
+  },
+  {
+    "name": "ay_main_mid",
+    "node": 1091,
+    "x_m": 270.0,
+    "y_m": 0.0,
+    "dof": "uy",
+    "desc": "Gia toc dung giua nhip chinh (x=270 m, nut 1091)"
+  },
+  {
+    "name": "ay_main_3q",
+    "node": 1116,
+    "x_m": 345.0,
+    "y_m": 0.0,
+    "dof": "uy",
+    "desc": "Gia toc dung 3/4 nhip chinh (x=345 m, nut 1116)"
+  },
+  {
+    "name": "ax_T1_bear",
+    "node": 1041,
+    "x_m": 120.0,
+    "y_m": 0.0,
+    "dof": "ux",
+    "desc": "Gia toc doc cau goi dam T1 (x=120 m, nut 1041)"
+  },
+  {
+    "name": "ax_T2_bear",
+    "node": 1141,
+    "x_m": 420.0,
+    "y_m": 0.0,
+    "dof": "ux",
+    "desc": "Gia toc doc cau goi dam T2 (x=420 m, nut 1141)"
+  },
+  {
+    "name": "ax_A2_bear",
+    "node": 1181,
+    "x_m": 540.0,
+    "y_m": 0.0,
+    "dof": "ux",
+    "desc": "Gia toc doc cau goi mo A2 (x=540 m, nut 1181)"
+  },
+  {
+    "name": "at_cab_4030",
+    "node": 50025,
+    "x_m": 351.0,
+    "y_m": 38.75,
+    "dof": "perp",
+    "desc": "Gia toc ngang cuc bo giua day 4030 (T2 - hu hong)"
+  },
+  {
+    "name": "at_cab_4020",
+    "node": 50011,
+    "x_m": 189.0,
+    "y_m": 38.75,
+    "dof": "perp",
+    "desc": "Gia toc ngang cuc bo giua day 4020 (T1 - doi xung)"
+  }
+]
