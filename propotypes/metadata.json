@@ -1,0 +1,6 @@
+{
+  "name": "SHM Dashboard — Cầu 540 m & WTG3",
+  "description": "Bảng điều khiển giám sát sức khỏe kết cấu (SHM) cho cầu dây văng 540 m và cảm biến MEMS ADXL355 thực địa WTG3.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

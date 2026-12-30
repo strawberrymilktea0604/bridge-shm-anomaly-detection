@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var desc = Object.getOwnPropertyDescriptor(window, 'fetch');
+          if (desc && desc.configurable && typeof desc.get === 'function' && !desc.set) {
+            Object.defineProperty(window, 'fetch', {
+              configurable: true,
+              enumerable: Boolean(desc.enumerable),
+              get: desc.get,
+              set: function () {},
+            });
+          }
+        } catch (_) {}
+        window.addEventListener(
+          'error',
+          function (e) {
+            var src = e && typeof e.filename === 'string' ? e.filename : '';
+            var stack = e && e.error && typeof e.error.stack === 'string' ? e.error.stack : '';
+            if (
+              src.indexOf('chrome-extension://') === 0 ||
+              src.indexOf('moz-extension://') === 0 ||
+              (stack.indexOf('chrome-extension://') !== -1 &&
+                stack.indexOf('http://') === -1 &&
+                stack.indexOf('https://') === -1)
+            ) {
+              e.stopImmediatePropagation();
+              e.preventDefault();
+            }
+          },
+          true
+        );
+      })();
+    </script>
+    <title>SHM Dashboard — Cầu dây văng 540 m &amp; MEMS WTG3</title>
+    <meta name="description" content="Bảng điều khiển giám sát sức khỏe kết cấu (SHM) cho cầu dây văng 540 m và cảm biến MEMS ADXL355 thực địa WTG3." />
+    <meta property="og:title" content="SHM Dashboard — Cầu dây văng 540 m &amp; MEMS WTG3" />
+    <meta property="og:description" content="Bảng điều khiển giám sát sức khỏe kết cấu (SHM) cho cầu dây văng 540 m và cảm biến MEMS ADXL355 thực địa WTG3." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

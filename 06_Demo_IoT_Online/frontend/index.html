@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHM Dashboard — Cầu dây văng 540 m &amp; WTG3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- TOP NAVIGATION BAR (44px) -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="brand-dot"></span>
+      <span class="brand-title">SHM Dashboard · Cầu dây văng 540 m &amp; WTG3</span>
+    </div>
+
+    <nav class="topbar-tabs" role="tablist" aria-label="Chọn nhánh giám sát">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="bridge" id="tab-btn-bridge">
+        Cầu dây văng 540 m (Live)
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="wtg3" id="tab-btn-wtg3">
+        MEMS thực địa WTG3 (Replay)
+      </button>
+    </nav>
+
+    <div class="topbar-status">
+      <span class="transport-pill" id="transport-badge">LOCAL</span>
+      <span class="ws-indicator" id="ws-indicator">
+        <span class="ws-dot" id="ws-dot"></span>
+        <span id="ws-text">WS: Connecting</span>
+      </span>
+    </div>
+  </header>
+
+  <!-- ==================== TAB 1: CẦU DÂY VĂNG 540 M ==================== -->
+  <section id="panel-bridge" class="tab-panel active" role="tabpanel">
+    <!-- Control Strip (48px) -->
+    <div class="control-strip">
+      <div class="ctrl-left">
+        <label class="ctrl-label" for="bridge-scenario">Kịch bản:</label>
+        <select id="bridge-scenario" class="ctrl-select">
+          <option value="TRANS_BASE_TO_D3_CUT">TRANS_BASE_TO_D3_CUT (Đứt dây 4030 @ 45,0 s)</option>
+          <option value="BASE_HEAVY">BASE_HEAVY — BASE_001 (6 xe tải nặng, 2014,9 kN)</option>
+          <option value="D1_T20">D1_T20 — D1_T20_001 (Chùng 20% dây 4030)</option>
+          <option value="D2_T45">D2_T45 — D2_T45_011 (Chùng 45% dây 4030)</option>
+        </select>
+        <button id="bridge-btn-start" class="btn btn-primary">Bắt đầu</button>
+        <button id="bridge-btn-pause" class="btn btn-secondary">Tạm dừng</button>
+        <button id="bridge-btn-reset" class="btn btn-secondary">Đặt lại</button>
+        <div class="seg-group" role="group" aria-label="Tốc độ phát">
+          <button class="seg-btn active" data-speed="1">1x</button>
+          <button class="seg-btn" data-speed="2">2x</button>
+        </div>
+      </div>
+
+      <div class="ctrl-right">
+        <span id="bridge-alarm-badge" class="alarm-badge status-green">
+          <span class="alarm-dot"></span>
+          <span id="bridge-alarm-text">BÌNH THƯỜNG</span>
+        </span>
+        <span class="meta-chip mono" id="bridge-km-chip">k/m: 0/3</span>
+        <span class="meta-chip mono" id="bridge-time-chip">t = 0.0 s</span>
+        <span class="meta-chip mono" id="bridge-cpu-chip">CPU: -- ms</span>
+      </div>
+    </div>
+
+    <!-- Main 2x2 Grid -->
+    <main class="bridge-grid">
+      <!-- Top-Left: Bridge SVG + 4 Metrics -->
+      <div class="card card-bridge">
+        <div class="card-header">
+          <h2 class="card-title">Sơ đồ mặt đứng cầu dây văng 540 m (120 : 300 : 120 m)</h2>
+          <div class="card-subtitle mono" id="bridge-env-info">Xe: 0 · Gió: -- kN/m · T: -- °C</div>
+        </div>
+        <div class="svg-wrap" id="bridge-svg-container"></div>
+        <div class="metric-row">
+          <div class="metric-cell">
+            <div class="metric-label">f_cab_4030</div>
+            <div class="metric-val mono"><span id="m-fcab4030">--</span> <span class="unit">Hz</span></div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-label">f_cab_4020</div>
+            <div class="metric-val mono"><span id="m-fcab4020">--</span> <span class="unit">Hz</span></div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-label">f_m1 (nhịp chính)</div>
+            <div class="metric-val mono"><span id="m-fm1">--</span> <span class="unit">Hz</span></div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-label">RMS giữa nhịp</div>
+            <div class="metric-val mono"><span id="m-rms-mid">--</span> <span class="unit">m/s²</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top-Right: Waveform (10 Hz) / FFT Spectrum (1 Hz) -->
+      <div class="card card-wave">
+        <div class="card-header">
+          <h2 class="card-title" id="wave-card-title">Sóng gia tốc dây 4030 &amp; giữa nhịp (10 Hz)</h2>
+          <div class="seg-group" role="group" aria-label="Chế độ biểu đồ phải">
+            <button class="seg-btn active" id="view-btn-wave">Sóng gia tốc</button>
+            <button class="seg-btn" id="view-btn-fft">Phổ FFT</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chart-waveform"></canvas>
+          <canvas id="chart-fft" class="hidden"></canvas>
+        </div>
+        <div class="empty-hint" id="wave-empty-hint">Nhấn <strong>Bắt đầu</strong> để chạy luồng mô phỏng thời gian thực</div>
+      </div>
+
+      <!-- Bottom-Left: Anomaly Score -->
+      <div class="card card-score">
+        <div class="card-header">
+          <div class="title-inline">
+            <h2 class="card-title">Điểm bất thường (norm_score vs ngưỡng p99 τ = 1,00)</h2>
+            <span class="inline-metric mono" id="score-readout">OCSVM: --</span>
+          </div>
+          <label class="toggle-check">
+            <input type="checkbox" id="toggle-pca-phi" />
+            <span>Hiện thêm PCA Phi (thang log)</span>
+          </label>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chart-score"></canvas>
+        </div>
+      </div>
+
+      <!-- Bottom-Right: Event Log -->
+      <div class="card card-log">
+        <div class="card-header">
+          <h2 class="card-title">Nhật ký sự kiện</h2>
+          <span class="card-subtitle mono" id="latency-chip">Độ trễ: --</span>
+        </div>
+        <div class="log-table-wrap">
+          <table class="log-table">
+            <thead>
+              <tr>
+                <th style="width: 66px;">Thời gian</th>
+                <th style="width: 66px;">Trạng thái</th>
+                <th>Mô tả</th>
+              </tr>
+            </thead>
+            <tbody id="bridge-log-body">
+              <tr class="log-empty">
+                <td colspan="3">Chưa có sự kiện. Nhấn Bắt đầu để quan trắc.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ==================== TAB 2: MEMS THỰC ĐỊA WTG3 ==================== -->
+  <section id="panel-wtg3" class="tab-panel" role="tabpanel">
+    <!-- Control Strip -->
+    <div class="control-strip">
+      <div class="ctrl-left">
+        <label class="ctrl-label" for="wtg3-segment">Đoạn phát lại:</label>
+        <select id="wtg3-segment" class="ctrl-select">
+          <option value="holdout_then_shock">holdout_then_shock (778 Holdout → 375 Va đập)</option>
+          <option value="test_normal_holdout">test_normal_holdout (778 cửa sổ bình thường)</option>
+          <option value="field_install_shock">field_install_shock (375 cửa sổ va đập lắp đặt)</option>
+          <option value="field_parked">field_parked (219 cửa sổ tua-bin dừng)</option>
+        </select>
+        <select id="wtg3-model" class="ctrl-select ctrl-select-sm" title="Chọn mô hình">
+          <option value="ocsvm">OCSVM</option>
+          <option value="pca_phi">PCA Phi</option>
+          <option value="pca_q">PCA Q</option>
+          <option value="pca_t2">PCA T²</option>
+          <option value="mahalanobis">Mahalanobis</option>
+          <option value="isoforest">IsoForest</option>
+          <option value="autoencoder">Autoencoder</option>
+        </select>
+        <button id="wtg3-btn-start" class="btn btn-primary">Bắt đầu</button>
+        <button id="wtg3-btn-pause" class="btn btn-secondary">Tạm dừng</button>
+        <button id="wtg3-btn-reset" class="btn btn-secondary">Đặt lại</button>
+        <div class="seg-group" role="group" aria-label="Tốc độ replay WTG3">
+          <button class="seg-btn" data-rate="10">10 Hz</button>
+          <button class="seg-btn active" data-rate="20">20 Hz</button>
+          <button class="seg-btn" data-rate="40">40 Hz</button>
+        </div>
+      </div>
+
+      <div class="ctrl-right">
+        <span id="wtg3-alarm-badge" class="alarm-badge status-green">
+          <span class="alarm-dot"></span>
+          <span id="wtg3-alarm-text">BÌNH THƯỜNG</span>
+        </span>
+        <span class="meta-chip mono" id="wtg3-km-chip">k/m: 0/3</span>
+      </div>
+    </div>
+
+    <!-- Academic Transparency Strip -->
+    <div class="notice-strip">
+      <span>Dữ liệu cảm biến MEMS <strong>ADXL355 thực địa</strong> (tháp tua-bin gió WTG3 107 m nguyên vẹn, không có nhãn hư hỏng kết cấu thật) — Kiểm chứng tổng quát hóa thuật toán GĐ3–GĐ4, tách biệt hoàn toàn với mô hình cầu 540 m.</span>
+      <span class="mono" id="wtg3-progress-chip">dyn17 · OCSVM · 0/1153</span>
+    </div>
+
+    <main class="wtg3-layout">
+      <!-- 3 KPI Cards -->
+      <div class="wtg3-kpis">
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Holdout bình thường (test_normal_holdout)</span>
+            <span class="kpi-hint">Mục tiêu: FAR 0%</span>
+          </div>
+          <div class="kpi-value mono">
+            <span id="w-holdout-seen">0</span><span class="kpi-denom">/778</span>
+            <span class="kpi-sub green" id="w-holdout-far">FAR 0,00%</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Va đập phát hiện (field_install_shock)</span>
+            <span class="kpi-hint mono">StreamAlarmFilter 2/3</span>
+          </div>
+          <div class="kpi-value mono">
+            <span id="w-shock-hits">0</span><span class="kpi-denom">/375</span>
+            <span class="kpi-sub" id="w-shock-seen">Đã quét: 0</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">SCADA &amp; Đặc trưng cửa sổ 30 s</span>
+            <span class="kpi-hint mono" id="w-time-start">--:--:--</span>
+          </div>
+          <div class="kpi-value mono">
+            <span id="w-wind">--</span> <span class="unit">m/s</span>
+            <span class="kpi-sub" id="w-scada-sub">Rotor: -- rpm · f1: -- Hz</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Full-width Chart -->
+      <div class="card card-wtg3-chart">
+        <div class="card-header">
+          <h2 class="card-title" id="wtg3-chart-title">Diễn biến norm_p99 (dyn17 · OCSVM) theo mốc giờ thực địa t_start (thang log)</h2>
+          <div class="legend-inline">
+            <span class="leg-item"><i class="leg-box leg-holdout"></i>Holdout bình thường</span>
+            <span class="leg-item"><i class="leg-box leg-shock"></i>Va đập lắp đặt</span>
+            <span class="leg-item"><i class="leg-box leg-parked"></i>Tua-bin dừng</span>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chart-wtg3"></canvas>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>

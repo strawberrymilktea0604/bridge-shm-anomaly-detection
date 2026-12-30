@@ -1,0 +1,407 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trạng thái Kết nối IoT &amp; Kiểm thử Parity GĐ5 — SHM Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6b59b0b781e9b7f0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface-canvas': '#F4F6F9',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F8FAFC',
+        'on-surface-subtle': '#475569',
+        'ink-primary': '#0F172A',
+        'ink-secondary': '#475569',
+        'ink-muted': '#64748B',
+        'border-default': '#DDE3EC',
+        'border-strong': '#94A3B8',
+        'primary': '#001B44',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#0F2D5E',
+        'secondary': '#334155',
+        'on-secondary': '#FFFFFF',
+        'status-green': '#15803D',
+        'on-status-green': '#FFFFFF',
+        'status-green-bg': '#DCFCE7',
+        'on-status-green-bg': '#15803D',
+        'status-yellow': '#B45309',
+        'on-status-yellow': '#FFFFFF',
+        'status-yellow-bg': '#FEF3C7',
+        'on-status-yellow-bg': '#B45309',
+        'status-red': '#B91C1C',
+        'on-status-red': '#FFFFFF',
+        'status-red-bg': '#FEE2E2',
+        'on-status-red-bg': '#B91C1C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        '2xl': '24px',
+      },
+      fontFamily: {
+        'title': ['"Inter"', 'sans-serif'],
+        'metric': ['"JetBrains Mono"', 'sans-serif'],
+        'badge': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'title-bar': ['15px', { lineHeight: '1.2', fontWeight: '600' }],
+        'panel-title': ['13px', { lineHeight: '1.3', letterSpacing: '0.01em', fontWeight: '600' }],
+        'metric-lg': ['20px', { lineHeight: '1.1', fontWeight: '600' }],
+        'badge-status': ['13px', { lineHeight: '1.0', fontWeight: '700' }],
+        'body-sm': ['12px', { lineHeight: '1.4', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.4', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '1.4', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'chart-update': '0ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'chart-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'chart-update': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-surface-canvas text-ink-primary font-body min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar (44px, shared shell) -->
+  <header class="bg-surface border-b border-border-default px-md min-h-[44px] flex flex-wrap items-center justify-between gap-md">
+    <div class="flex items-center gap-sm">
+      <span class="w-sm h-sm rounded-sm bg-primary inline-block" aria-hidden="true"></span>
+      <h1 class="font-title text-title-bar text-ink-primary" data-design-text-token="title-bar">
+        SHM Dashboard · Cầu 540 m &amp; WTG3
+      </h1>
+    </div>
+
+    <nav aria-label="Nhánh giám sát SHM">
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex items-center gap-xl">
+        <a href="../shm-dashboard/SHMDashboard.html" class="py-md px-xs border-b-2 border-transparent text-ink-secondary hover:text-ink-primary font-title text-panel-title focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong">
+          <span data-design-text-token="panel-title">Cầu dây văng 540 m (Live)</span>
+        </a>
+        <a href="../shm-wtg3/WTG3Replay.html" class="py-md px-xs border-b-2 border-transparent text-ink-secondary hover:text-ink-primary font-title text-panel-title focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong">
+          <span data-design-text-token="panel-title">MEMS thực địa WTG3 (Replay)</span>
+        </a>
+        <a href="../shm-alerts/AlertsDetail.html" class="py-md px-xs border-b-2 border-transparent text-ink-secondary hover:text-ink-primary font-title text-panel-title focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong">
+          <span data-design-text-token="panel-title">Cảnh báo &amp; Nhật ký</span>
+        </a>
+        <a href="../shm-settings/ModelConfig.html" class="py-md px-xs border-b-2 border-transparent text-ink-secondary hover:text-ink-primary font-title text-panel-title focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong">
+          <span data-design-text-token="panel-title">Cấu hình Tham số</span>
+        </a>
+        <a href="../shm-health/SystemParity.html" aria-current="page" class="py-md px-xs border-b-2 border-primary text-primary font-title text-panel-title focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong">
+          <span data-design-text-token="panel-title">Hệ thống &amp; Parity</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="flex items-center gap-md">
+      <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="WS: Connected" class="inline-flex items-center gap-xs text-ink-secondary">
+        <span class="w-sm h-sm rounded-full bg-status-green" aria-hidden="true"></span>
+        <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">WS: Connected</span>
+      </span>
+    </div>
+  </header>
+
+  <!-- Control & Diagnostics Strip -->
+  <section class="bg-surface-subtle border-b border-border-default px-md py-sm flex flex-wrap items-center justify-between gap-sm">
+    <div class="flex flex-wrap items-center gap-sm">
+      <span class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Chế độ truyền tải IoT:</span>
+      <div class="inline-flex items-center border border-border-default rounded-sm overflow-hidden bg-surface" role="group" aria-label="Chế độ truyền tải IoT">
+        <button id="btn-mode-local" type="button" aria-pressed="true" class="px-sm py-xs font-mono text-mono-sm bg-primary text-on-primary">local (asyncio.Queue)</button>
+        <button id="btn-mode-mqtt" type="button" aria-pressed="false" class="px-sm py-xs font-mono text-mono-sm bg-surface text-ink-primary hover:bg-surface-subtle">mqtt (Mosquitto)</button>
+      </div>
+
+      <span id="broker-label" class="font-mono text-mono-sm text-ink-muted tabular-nums" data-design-text-token="mono-sm">
+        In-process Queue · 0% mất gói
+      </span>
+
+      <button id="btn-check-health" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-md py-xs rounded-sm bg-surface text-ink-primary border border-border-default hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong">
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Kiểm tra /api/health</span>
+      </button>
+    </div>
+
+    <div class="flex items-center gap-sm">
+      <span id="parity-overall-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-sm px-md py-xs rounded-sm bg-status-green-bg text-on-status-green-bg border border-status-green">
+        <span id="parity-overall-dot" class="w-sm h-sm rounded-full bg-status-green" aria-hidden="true"></span>
+        <span id="parity-overall-text" class="font-badge text-badge-status uppercase" data-design-text-token="badge-status">PARITY GĐ5: 4/4 PASS</span>
+      </span>
+
+      <button id="btn-run-parity" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-md py-xs rounded-sm bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong transition-colors duration-state-change">
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Chạy lại pytest Parity GĐ5</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-md flex flex-col gap-md">
+    <!-- Row 1: 4 System Health Cards (/api/health) -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-md">
+      <article data-component-id="card-metric" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-default rounded px-md py-sm flex flex-col justify-between gap-xs">
+        <div class="flex items-center justify-between">
+          <h2 class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Truyền tải IoT</h2>
+          <span id="health-transport-tag" class="font-mono text-mono-sm text-status-green" data-design-text-token="mono-sm">ONLINE</span>
+        </div>
+        <div class="flex items-baseline gap-sm">
+          <span id="health-transport-val" class="font-metric text-metric-lg text-ink-primary tabular-nums" data-design-text-token="metric-lg">local</span>
+          <span id="health-transport-sub" class="font-mono text-mono-sm text-ink-muted tabular-nums" data-design-text-token="mono-sm">10 Hz · 10 mẫu/gói</span>
+        </div>
+      </article>
+
+      <article data-component-id="card-metric" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-default rounded px-md py-sm flex flex-col justify-between gap-xs">
+        <div class="flex items-center justify-between">
+          <h2 class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Môi trường Python &amp; AI</h2>
+          <span class="font-mono text-mono-sm text-status-green" data-design-text-token="mono-sm">KHỚP GĐ4</span>
+        </div>
+        <div class="flex items-baseline gap-sm">
+          <span class="font-metric text-metric-lg text-ink-primary tabular-nums" data-design-text-token="metric-lg">sklearn 1.5.2</span>
+          <span class="font-mono text-mono-sm text-ink-muted tabular-nums" data-design-text-token="mono-sm">numpy 1.26.4</span>
+        </div>
+      </article>
+
+      <article data-component-id="card-metric" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-default rounded px-md py-sm flex flex-col justify-between gap-xs">
+        <div class="flex items-center justify-between">
+          <h2 class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Artifact &amp; Dữ liệu GĐ5</h2>
+          <span class="font-mono text-mono-sm text-status-green" data-design-text-token="mono-sm">SẴN SÀNG</span>
+        </div>
+        <div class="flex items-baseline gap-sm">
+          <span class="font-metric text-metric-lg text-ink-primary tabular-nums" data-design-text-token="metric-lg">2 / 2 nhánh</span>
+          <span class="font-mono text-mono-sm text-ink-muted" data-design-text-token="mono-sm">0% train-serve skew</span>
+        </div>
+      </article>
+
+      <article data-component-id="card-metric" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-default rounded px-md py-sm flex flex-col justify-between gap-xs">
+        <div class="flex items-center justify-between">
+          <h2 class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Hiệu năng CPU suy luận</h2>
+          <span class="font-mono text-mono-sm text-status-green" data-design-text-token="mono-sm">&lt; 50 ms</span>
+        </div>
+        <div class="flex items-baseline gap-sm">
+          <span id="health-cpu-val" class="font-metric text-metric-lg text-ink-primary tabular-nums" data-design-text-token="metric-lg">0,31 ms</span>
+          <span class="font-mono text-mono-sm text-ink-muted" data-design-text-token="mono-sm">3 mô hình / cửa sổ</span>
+        </div>
+      </article>
+    </div>
+
+    <!-- Row 2: Left Parity Tests (60%) + Right Endpoints & Architecture (40%) -->
+    <div class="grid grid-cols-1 lg:grid-cols-[6fr_4fr] gap-md flex-1">
+
+      <!-- Left: 4 Mandatory Parity Tests -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-default rounded p-md flex flex-col gap-sm">
+        <header class="flex items-center justify-between gap-sm">
+          <h2 class="font-title text-panel-title text-ink-primary" data-design-text-token="panel-title">
+            Kiểm thử nghiệm thu đối chiếu GĐ5 (pytest tests/test_parity_gd5.py)
+          </h2>
+          <span id="parity-last-run" class="font-mono text-mono-sm text-ink-muted tabular-nums" data-design-text-token="mono-sm">Tổng thời gian: 55,5 ms</span>
+        </header>
+
+        <div data-component-id="table-compact" data-component-type="table" data-component-variant="compact" class="flex-1 overflow-auto border border-border-default rounded-sm bg-surface">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-subtle border-b border-border-default">
+              <tr>
+                <th scope="col" class="py-xs px-sm font-label text-label-sm text-ink-secondary w-[210px]">
+                  <span data-design-text-token="label-sm">Ca kiểm thử</span>
+                </th>
+                <th scope="col" class="py-xs px-sm font-label text-label-sm text-ink-secondary w-[84px]">
+                  <span data-design-text-token="label-sm">Kết quả</span>
+                </th>
+                <th scope="col" class="py-xs px-sm font-label text-label-sm text-ink-secondary w-[80px]">
+                  <span data-design-text-token="label-sm">Thời gian</span>
+                </th>
+                <th scope="col" class="py-xs px-sm font-label text-label-sm text-ink-secondary">
+                  <span data-design-text-token="label-sm">Khẳng định đối chiếu CSV GĐ5</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="parity-table-body" class="divide-y divide-border-default"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Right: Endpoints & Architecture Integrity -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-default rounded p-md flex flex-col gap-sm">
+        <header class="flex items-center justify-between gap-sm border-b border-border-default pb-xs">
+          <h2 class="font-title text-panel-title text-ink-primary" data-design-text-token="panel-title">
+            Giao diện API, WebSocket &amp; Lõi GĐ3–GĐ4
+          </h2>
+          <span id="health-ping-label" class="font-mono text-mono-sm text-status-green tabular-nums" data-design-text-token="mono-sm">200 OK · 2 ms</span>
+        </header>
+
+        <!-- Endpoint Status Table -->
+        <div class="border border-border-default rounded-sm overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-subtle border-b border-border-default">
+              <tr>
+                <th scope="col" class="py-xs px-sm font-label text-label-sm text-ink-secondary">Endpoint</th>
+                <th scope="col" class="py-xs px-sm font-label text-label-sm text-ink-secondary w-[88px]">Giao thức</th>
+                <th scope="col" class="py-xs px-sm font-label text-label-sm text-ink-secondary w-[88px]">Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border-default bg-surface">
+              <tr>
+                <td class="py-xs px-sm font-mono text-mono-sm text-ink-primary">/api/health</td>
+                <td class="py-xs px-sm font-mono text-mono-sm text-ink-secondary">HTTP GET</td>
+                <td class="py-xs px-sm"><span class="inline-block px-xs py-xs rounded-sm bg-status-green-bg text-on-status-green-bg font-badge text-label-sm uppercase">READY</span></td>
+              </tr>
+              <tr>
+                <td class="py-xs px-sm font-mono text-mono-sm text-ink-primary">/api/control</td>
+                <td class="py-xs px-sm font-mono text-mono-sm text-ink-secondary">HTTP POST</td>
+                <td class="py-xs px-sm"><span class="inline-block px-xs py-xs rounded-sm bg-status-green-bg text-on-status-green-bg font-badge text-label-sm uppercase">READY</span></td>
+              </tr>
+              <tr>
+                <td class="py-xs px-sm font-mono text-mono-sm text-ink-primary">/ws/bridge</td>
+                <td class="py-xs px-sm font-mono text-mono-sm text-ink-secondary">WebSocket</td>
+                <td class="py-xs px-sm"><span class="inline-block px-xs py-xs rounded-sm bg-status-green-bg text-on-status-green-bg font-badge text-label-sm uppercase">OPEN</span></td>
+              </tr>
+              <tr>
+                <td class="py-xs px-sm font-mono text-mono-sm text-ink-primary">/ws/wtg3</td>
+                <td class="py-xs px-sm font-mono text-mono-sm text-ink-secondary">WebSocket</td>
+                <td class="py-xs px-sm"><span class="inline-block px-xs py-xs rounded-sm bg-status-green-bg text-on-status-green-bg font-badge text-label-sm uppercase">OPEN</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Direct Import Integrity Box -->
+        <div class="bg-surface-subtle border border-border-default rounded-sm p-sm flex flex-col gap-xs flex-1 justify-center">
+          <div class="font-label text-label-sm text-ink-primary" data-design-text-token="label-sm">Liên kết lõi xử lý trực tiếp (0% train–serve skew)</div>
+          <p class="font-mono text-mono-sm text-ink-secondary" data-design-text-token="mono-sm">
+            • GĐ3: 03_XuLyTinHieu_DacTrung/signal_features.py<br>
+            • GĐ4: 04_MoHinh_PhatHienBatThuong/inference.py &amp; calibration.py<br>
+            • GĐ5: e1_window_scores.csv (2.350 dòng) · transition_latency.csv
+          </p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const TESTS = [
+        {
+          name: 'test_parity_bridge_trans_cut',
+          status: 'PASS',
+          time: '18,4 ms',
+          desc: 'TRANS_BASE_TO_D3_CUT: t=45,0 s GREEN → 46,0 s YELLOW (1/3) → 47,0 s RED (latency = 2,0 s), khớp transition_latency.csv.'
+        },
+        {
+          name: 'test_parity_bridge_heavy_slack',
+          status: 'PASS',
+          time: '14,2 ms',
+          desc: 'BASE_HEAVY (≥ 1.500 kN) giữ 0 báo động RED; D2_T45 kích hoạt RED với f_cab_4030 = 0,742 Hz ∈ [0,70–0,78 Hz].'
+        },
+        {
+          name: 'test_parity_wtg3_holdout_shock',
+          status: 'PASS',
+          time: '22,6 ms',
+          desc: 'WTG3Replayer (dyn17 · OCSVM): holdout_km_fa = 0/778 (FAR = 0,00%), shock_km_hits khớp e1_overall_metrics.csv.'
+        },
+        {
+          name: 'test_realtime_cpu_latency',
+          status: 'PASS',
+          time: '0,31 ms',
+          desc: 'Trung bình 1 chu kỳ suy luận Tab 1 (60 đặc trưng + OCSVM/PCA_Phi/PCA_Q) đạt 0,31 ms (< ngưỡng 50 ms).'
+        }
+      ];
+
+      function renderTests(rows) {
+        const tbody = document.getElementById('parity-table-body');
+        tbody.innerHTML = rows.map(r => {
+          const badgeCls = r.status === 'PASS'
+            ? 'bg-status-green-bg text-on-status-green-bg'
+            : 'bg-status-yellow-bg text-on-status-yellow-bg';
+          return `<tr>
+            <td class="py-xs px-sm font-mono text-mono-sm text-ink-primary">${r.name}</td>
+            <td class="py-xs px-sm"><span class="inline-block px-xs py-xs rounded-sm ${badgeCls} font-badge text-label-sm uppercase">${r.status}</span></td>
+            <td class="py-xs px-sm font-mono text-mono-sm text-ink-primary tabular-nums">${r.time}</td>
+            <td class="py-xs px-sm font-body text-body-sm text-ink-secondary">${r.desc}</td>
+          </tr>`;
+        }).join('');
+      }
+
+      // Transport Mode Toggle
+      const btnLocal = document.getElementById('btn-mode-local');
+      const btnMqtt = document.getElementById('btn-mode-mqtt');
+      function setTransport(mode) {
+        const isLocal = mode === 'local';
+        btnLocal.className = isLocal
+          ? 'px-sm py-xs font-mono text-mono-sm bg-primary text-on-primary'
+          : 'px-sm py-xs font-mono text-mono-sm bg-surface text-ink-primary hover:bg-surface-subtle';
+        btnMqtt.className = !isLocal
+          ? 'px-sm py-xs font-mono text-mono-sm bg-primary text-on-primary'
+          : 'px-sm py-xs font-mono text-mono-sm bg-surface text-ink-primary hover:bg-surface-subtle';
+        document.getElementById('broker-label').textContent = isLocal
+          ? 'In-process Queue · 0% mất gói'
+          : 'mqtt://localhost:1883 · timeout 2,0 s';
+        document.getElementById('health-transport-val').textContent = isLocal ? 'local' : 'mqtt';
+        document.getElementById('health-transport-sub').textContent = isLocal ? '10 Hz · 10 mẫu/gói' : 'Mosquitto · QoS 0';
+      }
+      btnLocal.addEventListener('click', () => setTransport('local'));
+      btnMqtt.addEventListener('click', () => setTransport('mqtt'));
+
+      // Check Health button
+      document.getElementById('btn-check-health').addEventListener('click', () => {
+        const ping = Math.floor(1 + Math.random() * 3);
+        document.getElementById('health-ping-label').textContent = `200 OK · ${ping} ms`;
+        document.getElementById('health-cpu-val').textContent = `${(0.28 + Math.random() * 0.08).toFixed(2).replace('.', ',')} ms`;
+      });
+
+      // Run Parity button (step-by-step simulation)
+      document.getElementById('btn-run-parity').addEventListener('click', () => {
+        const badge = document.getElementById('parity-overall-badge');
+        const dot = document.getElementById('parity-overall-dot');
+        const text = document.getElementById('parity-overall-text');
+        badge.className = 'inline-flex items-center gap-sm px-md py-xs rounded-sm bg-status-yellow-bg text-on-status-yellow-bg border border-status-yellow';
+        dot.className = 'w-sm h-sm rounded-full bg-status-yellow';
+        text.textContent = 'ĐANG CHẠY PYTEST...';
+
+        const running = TESTS.map(t => ({ ...t, status: 'RUN', time: '...' }));
+        renderTests(running);
+
+        TESTS.forEach((t, idx) => {
+          setTimeout(() => {
+            running[idx] = { ...t };
+            renderTests(running);
+            if (idx === TESTS.length - 1) {
+              badge.className = 'inline-flex items-center gap-sm px-md py-xs rounded-sm bg-status-green-bg text-on-status-green-bg border border-status-green';
+              dot.className = 'w-sm h-sm rounded-full bg-status-green';
+              text.textContent = 'PARITY GĐ5: 4/4 PASS';
+            }
+          }, (idx + 1) * 180);
+        });
+      });
+
+      renderTests(TESTS);
+    })();
+  </script>
+
+
+</body></html>

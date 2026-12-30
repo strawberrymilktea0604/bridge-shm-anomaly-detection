@@ -1,0 +1,571 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cảnh báo Sự cố &amp; Nhật ký Chi tiết — SHM Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6b59b0b781e9b7f0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface-canvas': '#F4F6F9',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F8FAFC',
+        'on-surface-subtle': '#475569',
+        'ink-primary': '#0F172A',
+        'ink-secondary': '#475569',
+        'ink-muted': '#64748B',
+        'border-default': '#DDE3EC',
+        'border-strong': '#94A3B8',
+        'primary': '#001B44',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#0F2D5E',
+        'secondary': '#334155',
+        'on-secondary': '#FFFFFF',
+        'status-green': '#15803D',
+        'on-status-green': '#FFFFFF',
+        'status-green-bg': '#DCFCE7',
+        'on-status-green-bg': '#15803D',
+        'status-yellow': '#B45309',
+        'on-status-yellow': '#FFFFFF',
+        'status-yellow-bg': '#FEF3C7',
+        'on-status-yellow-bg': '#B45309',
+        'status-red': '#B91C1C',
+        'on-status-red': '#FFFFFF',
+        'status-red-bg': '#FEE2E2',
+        'on-status-red-bg': '#B91C1C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        '2xl': '24px',
+      },
+      fontFamily: {
+        'title': ['"Inter"', 'sans-serif'],
+        'metric': ['"JetBrains Mono"', 'sans-serif'],
+        'badge': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'title-bar': ['15px', { lineHeight: '1.2', fontWeight: '600' }],
+        'panel-title': ['13px', { lineHeight: '1.3', letterSpacing: '0.01em', fontWeight: '600' }],
+        'metric-lg': ['20px', { lineHeight: '1.1', fontWeight: '600' }],
+        'badge-status': ['13px', { lineHeight: '1.0', fontWeight: '700' }],
+        'body-sm': ['12px', { lineHeight: '1.4', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.4', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '1.4', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'chart-update': '0ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'chart-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'chart-update': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-surface-canvas text-ink-primary font-body min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar (44px, shared shell) -->
+  <header class="bg-surface border-b border-border-default px-md min-h-[44px] flex flex-wrap items-center justify-between gap-md">
+    <div class="flex items-center gap-sm">
+      <span class="w-sm h-sm rounded-sm bg-primary inline-block" aria-hidden="true"></span>
+      <h1 class="font-title text-title-bar text-ink-primary" data-design-text-token="title-bar">
+        SHM Dashboard · Cầu 540 m &amp; WTG3
+      </h1>
+    </div>
+
+    <nav aria-label="Nhánh giám sát SHM">
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex items-center gap-xl">
+        <a href="../shm-dashboard/SHMDashboard.html" class="py-md px-xs border-b-2 border-transparent text-ink-secondary hover:text-ink-primary font-title text-panel-title focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong">
+          <span data-design-text-token="panel-title">Cầu dây văng 540 m (Live)</span>
+        </a>
+        <a href="../shm-wtg3/WTG3Replay.html" class="py-md px-xs border-b-2 border-transparent text-ink-secondary hover:text-ink-primary font-title text-panel-title focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong">
+          <span data-design-text-token="panel-title">MEMS thực địa WTG3 (Replay)</span>
+        </a>
+        <a href="../shm-alerts/AlertsDetail.html" aria-current="page" class="py-md px-xs border-b-2 border-primary text-primary font-title text-panel-title focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong">
+          <span data-design-text-token="panel-title">Cảnh báo &amp; Nhật ký</span>
+        </a>
+        <a href="../shm-settings/ModelConfig.html" class="py-md px-xs border-b-2 border-transparent text-ink-secondary hover:text-ink-primary font-title text-panel-title focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong">
+          <span data-design-text-token="panel-title">Cấu hình Tham số</span>
+        </a>
+        <a href="../shm-health/SystemParity.html" class="py-md px-xs border-b-2 border-transparent text-ink-secondary hover:text-ink-primary font-title text-panel-title focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong">
+          <span data-design-text-token="panel-title">Hệ thống &amp; Parity</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="flex items-center gap-md">
+      <a href="../shm-health/SystemParity.html" data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="WS: Connected" class="inline-flex items-center gap-xs text-ink-secondary hover:text-ink-primary">
+        <span class="w-sm h-sm rounded-full bg-status-green" aria-hidden="true"></span>
+        <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">WS: Connected</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Filter & Report Export Strip -->
+  <section class="bg-surface-subtle border-b border-border-default px-md py-sm flex flex-wrap items-center justify-between gap-sm">
+    <div class="flex flex-wrap items-center gap-sm">
+      <label for="filter-range" class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Khoảng thời gian:</label>
+      <select id="filter-range" class="font-body text-body-sm bg-surface text-ink-primary border border-border-default rounded-sm px-sm py-xs focus:outline-none focus:border-border-strong focus-visible:ring-2 focus-visible:ring-primary">
+        <option value="all">Toàn bộ phiên (GĐ5)</option>
+        <option value="24h">24 giờ gần nhất</option>
+        <option value="7d">7 ngày qua</option>
+        <option value="30d">30 ngày qua</option>
+      </select>
+
+      <label for="filter-severity" class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Mức độ:</label>
+      <select id="filter-severity" class="font-body text-body-sm bg-surface text-ink-primary border border-border-default rounded-sm px-sm py-xs focus:outline-none focus:border-border-strong focus-visible:ring-2 focus-visible:ring-primary">
+        <option value="ALL">Tất cả mức độ</option>
+        <option value="RED">CẢNH BÁO ĐỎ (RED)</option>
+        <option value="YELLOW">THEO DÕI (YELLOW)</option>
+      </select>
+
+      <label for="filter-source" class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Nguồn:</label>
+      <select id="filter-source" class="font-body text-body-sm bg-surface text-ink-primary border border-border-default rounded-sm px-sm py-xs focus:outline-none focus:border-border-strong focus-visible:ring-2 focus-visible:ring-primary">
+        <option value="ALL">Tất cả nhánh</option>
+        <option value="BRIDGE">Cầu dây văng 540 m</option>
+        <option value="WTG3">MEMS thực địa WTG3</option>
+      </select>
+
+      <input id="filter-search" type="search" placeholder="Tìm mã dây / cảm biến..." aria-label="Tìm mã dây hoặc cảm biến" class="font-body text-body-sm bg-surface text-ink-primary border border-border-default rounded-sm px-sm py-xs w-48 focus:outline-none focus:border-border-strong focus-visible:ring-2 focus-visible:ring-primary">
+    </div>
+
+    <div class="flex items-center gap-sm">
+      <span id="export-feedback" hidden class="font-mono text-mono-sm text-status-green bg-status-green-bg border border-status-green px-sm py-xs rounded-sm">
+        Đã lập biên bản sự cố kết cấu (6 bản ghi)
+      </span>
+      <a href="../shm-settings/ModelConfig.html" class="inline-flex items-center justify-center px-md py-xs rounded-sm bg-surface text-ink-primary border border-border-default hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong">
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Điều chỉnh ngưỡng →</span>
+      </a>
+      <button id="btn-export-report" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-md py-xs rounded-sm bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong transition-colors duration-state-change">
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Xuất báo cáo sự cố</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-md flex flex-col gap-md">
+    <!-- 4 Summary Metric Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-md">
+      <article data-component-id="card-metric" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-default rounded px-md py-sm flex flex-col justify-between gap-xs">
+        <div class="flex items-center justify-between">
+          <h2 class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Tổng cảnh báo ĐỎ</h2>
+          <span class="font-mono text-mono-sm text-status-red" data-design-text-token="mono-sm">k/m ≥ 2/3</span>
+        </div>
+        <div class="flex items-baseline gap-sm">
+          <span id="stat-red-count" class="font-metric text-metric-lg text-ink-primary tabular-nums" data-design-text-token="metric-lg">4</span>
+          <span class="font-mono text-mono-sm text-ink-muted tabular-nums" data-design-text-token="mono-sm">Cầu 540 m: 3 · WTG3: 1</span>
+        </div>
+      </article>
+
+      <article data-component-id="card-metric" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-default rounded px-md py-sm flex flex-col justify-between gap-xs">
+        <div class="flex items-center justify-between">
+          <h2 class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Sự kiện THEO DÕI</h2>
+          <span class="font-mono text-mono-sm text-status-yellow" data-design-text-token="mono-sm">1/3 cửa sổ</span>
+        </div>
+        <div class="flex items-baseline gap-sm">
+          <span id="stat-yellow-count" class="font-metric text-metric-lg text-ink-primary tabular-nums" data-design-text-token="metric-lg">2</span>
+          <span class="font-mono text-mono-sm text-ink-muted tabular-nums" data-design-text-token="mono-sm">Lọc nhiễu tức thời</span>
+        </div>
+      </article>
+
+      <article data-component-id="card-metric" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-default rounded px-md py-sm flex flex-col justify-between gap-xs">
+        <div class="flex items-center justify-between">
+          <h2 class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Độ trễ phát hiện TB</h2>
+          <span class="font-mono text-mono-sm text-ink-muted" data-design-text-token="mono-sm">TRANS_D3_CUT</span>
+        </div>
+        <div class="flex items-baseline gap-sm">
+          <span class="font-metric text-metric-lg text-ink-primary tabular-nums" data-design-text-token="metric-lg">2,0 s</span>
+          <span class="font-mono text-mono-sm text-status-green tabular-nums" data-design-text-token="mono-sm">FAR Holdout 0,00%</span>
+        </div>
+      </article>
+
+      <article data-component-id="card-metric" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-default rounded px-md py-sm flex flex-col justify-between gap-xs">
+        <div class="flex items-center justify-between">
+          <h2 class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Kênh trọng điểm</h2>
+          <span class="font-mono text-mono-sm text-ink-muted" data-design-text-token="mono-sm">Tháp T2</span>
+        </div>
+        <div class="flex items-baseline gap-sm">
+          <span class="font-metric text-metric-lg text-ink-primary tabular-nums" data-design-text-token="metric-lg">at_cab_4030</span>
+          <span class="font-mono text-mono-sm text-status-red tabular-nums" data-design-text-token="mono-sm">0,620 Hz</span>
+        </div>
+      </article>
+    </div>
+
+    <!-- Split Grid: Left History Table (60%) + Right Incident Detail (40%) -->
+    <div class="grid grid-cols-1 lg:grid-cols-[6fr_4fr] gap-md flex-1">
+      <!-- Left: Incident History Table -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-default rounded p-md flex flex-col gap-sm">
+        <header class="flex items-center justify-between gap-sm">
+          <h2 class="font-title text-panel-title text-ink-primary" data-design-text-token="panel-title">
+            Lịch sử cảnh báo &amp; Nhật ký sự cố kết cấu
+          </h2>
+          <span id="table-count-label" class="font-mono text-mono-sm text-ink-muted tabular-nums" data-design-text-token="mono-sm">6 bản ghi</span>
+        </header>
+
+        <div data-component-id="table-compact" data-component-type="table" data-component-variant="compact" class="flex-1 overflow-auto border border-border-default rounded-sm bg-surface">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-subtle border-b border-border-default">
+              <tr>
+                <th scope="col" class="py-xs px-sm font-label text-label-sm text-ink-secondary w-[96px]">
+                  <span data-design-text-token="label-sm">Thời điểm</span>
+                </th>
+                <th scope="col" class="py-xs px-sm font-label text-label-sm text-ink-secondary w-[108px]">
+                  <span data-design-text-token="label-sm">Nguồn</span>
+                </th>
+                <th scope="col" class="py-xs px-sm font-label text-label-sm text-ink-secondary w-[96px]">
+                  <span data-design-text-token="label-sm">Trạng thái</span>
+                </th>
+                <th scope="col" class="py-xs px-sm font-label text-label-sm text-ink-secondary w-[104px]">
+                  <span data-design-text-token="label-sm">Kênh / Dây</span>
+                </th>
+                <th scope="col" class="py-xs px-sm font-label text-label-sm text-ink-secondary w-[84px]">
+                  <span data-design-text-token="label-sm">norm_p99</span>
+                </th>
+                <th scope="col" class="py-xs px-sm font-label text-label-sm text-ink-secondary">
+                  <span data-design-text-token="label-sm">Mô tả sự cố</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="alerts-table-body" class="divide-y divide-border-default"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Right: Selected Incident Detail Panel -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-default rounded p-md flex flex-col gap-sm">
+        <header class="flex items-center justify-between gap-sm border-b border-border-default pb-sm">
+          <div>
+            <h2 id="detail-title" class="font-title text-panel-title text-ink-primary" data-design-text-token="panel-title">
+              Đứt dây văng 4030 (TRANS_BASE_TO_D3_CUT)
+            </h2>
+            <p id="detail-subtitle" class="font-mono text-mono-sm text-ink-muted tabular-nums" data-design-text-token="mono-sm">
+              Mã sự kiện: INC-2026-047 · t = 47,0 s
+            </p>
+          </div>
+          <span id="detail-badge" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-status-red-bg text-on-status-red-bg border border-status-red font-badge text-label-sm uppercase">
+            <span id="detail-badge-dot" class="w-sm h-sm rounded-full bg-status-red" aria-hidden="true"></span>
+            <span id="detail-badge-text">CẢNH BÁO ĐỎ</span>
+          </span>
+        </header>
+
+        <!-- 4 Telemetry Cells -->
+        <div class="grid grid-cols-2 border border-border-default rounded-sm divide-x divide-y divide-border-default bg-surface-subtle">
+          <div class="p-sm">
+            <div class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Tần số mục tiêu</div>
+            <div id="detail-freq" class="font-metric text-metric-lg text-ink-primary tabular-nums" data-design-text-token="metric-lg">0,620 Hz</div>
+          </div>
+          <div class="p-sm">
+            <div class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Độ lệch chuẩn hóa</div>
+            <div id="detail-score" class="font-metric text-metric-lg text-status-red tabular-nums" data-design-text-token="metric-lg">2,41</div>
+          </div>
+          <div class="p-sm">
+            <div class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Bộ lọc StreamAlarm</div>
+            <div id="detail-km" class="font-mono text-mono-sm text-ink-primary tabular-nums" data-design-text-token="mono-sm">2/3 cửa sổ vượt p99</div>
+          </div>
+          <div class="p-sm">
+            <div class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">PCA Phi (đối chiếu)</div>
+            <div id="detail-pca" class="font-mono text-mono-sm text-ink-primary tabular-nums" data-design-text-token="mono-sm">742,8</div>
+          </div>
+        </div>
+
+        <!-- Mini Incident Timeline Chart -->
+        <div class="flex flex-col gap-xs flex-1 min-h-[190px]">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Diễn biến norm_p99 quanh thời điểm sự cố</span>
+            <span class="font-mono text-mono-sm text-status-red" data-design-text-token="mono-sm">τ = 1,0</span>
+          </div>
+          <div class="relative flex-1 min-h-[160px] border border-border-default rounded-sm p-xs bg-surface">
+            <canvas id="detail-chart" class="w-full h-full"></canvas>
+          </div>
+        </div>
+
+        <!-- Engineering Action Note -->
+        <div class="bg-surface-subtle border border-border-default rounded-sm p-sm">
+          <div class="font-label text-label-sm text-ink-primary mb-xs" data-design-text-token="label-sm">Khuyến nghị kỹ thuật</div>
+          <p id="detail-note" class="font-body text-body-sm text-ink-secondary" data-design-text-token="body-sm">
+            Tần số dây 4030 giảm từ 0,895 Hz xuống 0,620 Hz sau mốc 45,0 s, vượt ngưỡng p99 liên tiếp 2 cửa sổ. Kiểm tra neo dây tháp T2 và đối chiếu lực căng dây 4020.
+          </p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const INCIDENTS = [
+        {
+          id: 'INC-2026-047',
+          time: 't = 47,0 s',
+          range: '24h',
+          source: 'BRIDGE',
+          sourceLabel: 'Cầu 540 m',
+          status: 'RED',
+          channel: 'at_cab_4030',
+          score: '2,41',
+          title: 'Đứt dây văng 4030 (TRANS_BASE_TO_D3_CUT)',
+          freq: '0,620 Hz',
+          km: '2/3 cửa sổ vượt p99',
+          pca: '742,8',
+          series: [0.44, 0.48, 0.45, 0.51, 2.15, 2.41, 2.68, 2.54],
+          labels: ['42s', '43s', '44s', '45s', '46s', '47s', '48s', '49s'],
+          desc: 'Kích hoạt cảnh báo đỏ sau 2,0 s kể từ mốc đứt dây',
+          note: 'Tần số dây 4030 giảm từ 0,895 Hz xuống 0,620 Hz sau mốc 45,0 s, vượt ngưỡng p99 liên tiếp 2 cửa sổ. Kiểm tra neo dây tháp T2 và đối chiếu lực căng dây 4020.'
+        },
+        {
+          id: 'INC-2026-046',
+          time: 't = 46,0 s',
+          range: '24h',
+          source: 'BRIDGE',
+          sourceLabel: 'Cầu 540 m',
+          status: 'YELLOW',
+          channel: 'at_cab_4030',
+          score: '2,15',
+          title: 'Cảnh báo sớm 1/3 (TRANS_BASE_TO_D3_CUT)',
+          freq: '0,645 Hz',
+          km: '1/3 cửa sổ vượt p99',
+          pca: '618,4',
+          series: [0.42, 0.44, 0.48, 0.45, 0.51, 2.15],
+          labels: ['41s', '42s', '43s', '44s', '45s', '46s'],
+          desc: 'Cửa sổ đầu tiên vượt ngưỡng p99 tại dây 4030',
+          note: 'Bộ lọc StreamAlarmFilter ghi nhận 1/3 cửa sổ vượt ngưỡng. Chờ xác nhận cửa sổ kế tiếp để loại trừ nhiễu xe tải nặng.'
+        },
+        {
+          id: 'INC-2026-041',
+          time: '09:14:30',
+          range: '7d',
+          source: 'WTG3',
+          sourceLabel: 'MEMS WTG3',
+          status: 'RED',
+          channel: 'ADXL355_XY',
+          score: '18,40',
+          title: 'Va đập lắp đặt thực địa (field_install_shock)',
+          freq: '0,330 Hz',
+          km: '3/3 cửa sổ vượt p99',
+          pca: '1.240,0',
+          series: [0.42, 0.49, 0.51, 6.8, 18.4, 24.1, 19.2],
+          labels: ['09:13:00', '09:13:30', '09:14:00', '09:14:30', '09:15:00', '09:15:30', '09:16:00'],
+          desc: 'Phát hiện va đập cơ khí trên tháp WTG3 (dyn17 · OCSVM)',
+          note: 'Sau 778 cửa sổ Holdout bình thường (FAR = 0,00%), mô hình OCSVM phát hiện va đập lắp đặt ngay tại cửa sổ chuyển tiếp.'
+        },
+        {
+          id: 'INC-2026-038',
+          time: 't = 34,0 s',
+          range: '7d',
+          source: 'BRIDGE',
+          sourceLabel: 'Cầu 540 m',
+          status: 'RED',
+          channel: 'at_cab_4030',
+          score: '1,92',
+          title: 'Chùng 45% lực căng dây 4030 (D2_T45)',
+          freq: '0,742 Hz',
+          km: '3/3 cửa sổ vượt p99',
+          pca: '458,2',
+          series: [1.65, 1.78, 1.88, 1.92, 1.95, 1.91],
+          labels: ['31s', '32s', '33s', '34s', '35s', '36s'],
+          desc: 'Tần số riêng dây 4030 rơi vào vùng 0,70–0,78 Hz',
+          note: 'Mất 45% lực căng thiết kế trên dây 4030. Cần đo lại lực căng kích thủy lực và kiểm tra bu-lông neo.'
+        },
+        {
+          id: 'INC-2026-035',
+          time: 't = 33,0 s',
+          range: '30d',
+          source: 'BRIDGE',
+          sourceLabel: 'Cầu 540 m',
+          status: 'RED',
+          channel: 'at_cab_4030',
+          score: '1,84',
+          title: 'Chùng 20% lực căng dây 4030 (D1_T20)',
+          freq: '0,801 Hz',
+          km: '2/3 cửa sổ vượt p99',
+          pca: '390,5',
+          series: [1.55, 1.62, 1.79, 1.84, 1.82],
+          labels: ['31s', '32s', '33s', '34s', '35s'],
+          desc: 'Giảm 20% lực căng dây 4030, tần số dịch xuống 0,801 Hz',
+          note: 'Dịch chuyển tần số riêng vượt ngưỡng kiểm soát 10%. Lập kế hoạch kiểm tra định kỳ dây 4030.'
+        },
+        {
+          id: 'INC-2026-029',
+          time: '08:42:00',
+          range: '30d',
+          source: 'WTG3',
+          sourceLabel: 'MEMS WTG3',
+          status: 'YELLOW',
+          channel: 'ADXL355_XY',
+          score: '1,08',
+          title: 'Nhiễu gió giật thoáng qua (Holdout)',
+          freq: '0,328 Hz',
+          km: '1/3 cửa sổ vượt p99',
+          pca: '1,21',
+          series: [0.45, 0.52, 0.68, 1.08, 0.54, 0.48],
+          labels: ['08:40:30', '08:41:00', '08:41:30', '08:42:00', '08:42:30', '08:43:00'],
+          desc: 'Vượt nhẹ 1 cửa sổ rồi trở về bình thường (không báo ĐỎ)',
+          note: 'StreamAlarmFilter (2/3) đã lọc thành công nhiễu thoáng qua, giữ tỷ lệ báo động giả FAR = 0,00%.'
+        }
+      ];
+
+      let selectedId = INCIDENTS[0].id;
+
+      const thresholdPlugin = {
+        id: 'thresholdLine',
+        afterDraw(chart) {
+          const yScale = chart.scales.y;
+          const ctx = chart.ctx;
+          const y = yScale.getPixelForValue(1.0);
+          if (y < chart.chartArea.top || y > chart.chartArea.bottom) return;
+          ctx.save();
+          ctx.beginPath();
+          ctx.setLineDash([5, 4]);
+          ctx.strokeStyle = '#B91C1C';
+          ctx.lineWidth = 1.5;
+          ctx.moveTo(chart.chartArea.left, y);
+          ctx.lineTo(chart.chartArea.right, y);
+          ctx.stroke();
+          ctx.restore();
+        }
+      };
+
+      const detailChart = new Chart(document.getElementById('detail-chart').getContext('2d'), {
+        type: 'line',
+        data: {
+          labels: [],
+          datasets: [{ label: 'norm_p99', data: [], borderColor: '#001B44', borderWidth: 2, pointRadius: 0, tension: 0.1 }]
+        },
+        options: {
+          animation: false,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: '#64748B', font: { family: 'JetBrains Mono, monospace', size: 11 } } },
+            y: { grid: { color: 'rgba(15, 23, 42, 0.06)' }, ticks: { color: '#64748B', font: { family: 'JetBrains Mono, monospace', size: 11 } }, min: 0 }
+          }
+        },
+        plugins: [thresholdPlugin]
+      });
+
+      function renderDetail(inc) {
+        selectedId = inc.id;
+        document.getElementById('detail-title').textContent = inc.title;
+        document.getElementById('detail-subtitle').textContent = `Mã sự kiện: ${inc.id} · ${inc.time}`;
+        document.getElementById('detail-freq').textContent = inc.freq;
+        document.getElementById('detail-score').textContent = inc.score;
+        document.getElementById('detail-km').textContent = inc.km;
+        document.getElementById('detail-pca').textContent = inc.pca;
+        document.getElementById('detail-note').textContent = inc.note;
+
+        const badge = document.getElementById('detail-badge');
+        const dot = document.getElementById('detail-badge-dot');
+        const text = document.getElementById('detail-badge-text');
+        if (inc.status === 'RED') {
+          badge.className = 'inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-status-red-bg text-on-status-red-bg border border-status-red font-badge text-label-sm uppercase';
+          dot.className = 'w-sm h-sm rounded-full bg-status-red';
+          text.textContent = 'CẢNH BÁO ĐỎ';
+        } else {
+          badge.className = 'inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-status-yellow-bg text-on-status-yellow-bg border border-status-yellow font-badge text-label-sm uppercase';
+          dot.className = 'w-sm h-sm rounded-full bg-status-yellow';
+          text.textContent = 'THEO DÕI';
+        }
+
+        detailChart.data.labels = inc.labels;
+        detailChart.data.datasets[0].data = inc.series;
+        detailChart.update('none');
+      }
+
+      function renderTable() {
+        const range = document.getElementById('filter-range').value;
+        const sev = document.getElementById('filter-severity').value;
+        const src = document.getElementById('filter-source').value;
+        const q = document.getElementById('filter-search').value.trim().toLowerCase();
+
+        const filtered = INCIDENTS.filter(item => {
+          if (range === '24h' && item.range !== '24h') return false;
+          if (range === '7d' && item.range === '30d') return false;
+          if (sev !== 'ALL' && item.status !== sev) return false;
+          if (src !== 'ALL' && item.source !== src) return false;
+          if (q && !(`${item.channel} ${item.title} ${item.desc}`.toLowerCase().includes(q))) return false;
+          return true;
+        });
+
+        document.getElementById('table-count-label').textContent = `${filtered.length} bản ghi`;
+        const tbody = document.getElementById('alerts-table-body');
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6" class="py-md px-sm text-center font-body text-body-sm text-ink-muted">Không có sự cố phù hợp với bộ lọc hiện tại.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(item => {
+          const isSel = item.id === selectedId;
+          const badgeCls = item.status === 'RED'
+            ? 'bg-status-red-bg text-on-status-red-bg'
+            : 'bg-status-yellow-bg text-on-status-yellow-bg';
+          return `<tr data-id="${item.id}" aria-selected="${isSel}" class="cursor-pointer ${isSel ? 'bg-surface-subtle' : 'bg-surface hover:bg-surface-subtle'}">
+            <td class="py-xs px-sm font-mono text-mono-sm text-ink-primary tabular-nums">${item.time}</td>
+            <td class="py-xs px-sm font-body text-body-sm text-ink-secondary">${item.sourceLabel}</td>
+            <td class="py-xs px-sm"><span class="inline-block px-xs py-xs rounded-sm ${badgeCls} font-badge text-label-sm uppercase">${item.status}</span></td>
+            <td class="py-xs px-sm font-mono text-mono-sm text-ink-primary">${item.channel}</td>
+            <td class="py-xs px-sm font-mono text-mono-sm text-ink-primary tabular-nums">${item.score}</td>
+            <td class="py-xs px-sm font-body text-body-sm text-ink-primary">${item.desc}</td>
+          </tr>`;
+        }).join('');
+
+        tbody.querySelectorAll('tr[data-id]').forEach(tr => {
+          tr.addEventListener('click', () => {
+            const found = INCIDENTS.find(i => i.id === tr.dataset.id);
+            if (found) {
+              renderDetail(found);
+              renderTable();
+            }
+          });
+        });
+      }
+
+      ['filter-range', 'filter-severity', 'filter-source'].forEach(id => {
+        document.getElementById(id).addEventListener('change', renderTable);
+      });
+      document.getElementById('filter-search').addEventListener('input', renderTable);
+
+      document.getElementById('btn-export-report').addEventListener('click', () => {
+        const fb = document.getElementById('export-feedback');
+        fb.hidden = false;
+        setTimeout(() => { fb.hidden = true; }, 3500);
+      });
+
+      renderDetail(INCIDENTS[0]);
+      renderTable();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-surface-canvas: #F4F6F9;
+  --color-surface: #FFFFFF;
+  --color-on-surface: #0F172A;
+  --color-surface-subtle: #F8FAFC;
+  --color-on-surface-subtle: #475569;
+  --color-ink-primary: #0F172A;
+  --color-ink-secondary: #475569;
+  --color-ink-muted: #64748B;
+  --color-border-default: #DDE3EC;
+  --color-border-strong: #94A3B8;
+  --color-primary: #001B44;
+  --color-on-primary: #FFFFFF;
+  --color-primary-hover: #0F2D5E;
+  --color-secondary: #334155;
+  --color-on-secondary: #FFFFFF;
+  --color-status-green: #15803D;
+  --color-on-status-green: #FFFFFF;
+  --color-status-green-bg: #DCFCE7;
+  --color-on-status-green-bg: #15803D;
+  --color-status-yellow: #B45309;
+  --color-on-status-yellow: #FFFFFF;
+  --color-status-yellow-bg: #FEF3C7;
+  --color-on-status-yellow-bg: #B45309;
+  --color-status-red: #B91C1C;
+  --color-on-status-red: #FFFFFF;
+  --color-status-red-bg: #FEE2E2;
+  --color-on-status-red-bg: #B91C1C;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 14px;
+  --spacing-xl: 16px;
+  --spacing-2xl: 24px;
+
+  /* Typography */
+  --font-title: "IBM Plex Sans", system-ui, sans-serif;
+  --font-metric: "JetBrains Mono", monospace;
+  --font-badge: "IBM Plex Sans", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-label: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Text sizes */
+  --text-title-bar: 15px;
+  --text-title-bar--line-height: 1.2;
+  --text-title-bar--font-weight: 600;
+  --text-panel-title: 13px;
+  --text-panel-title--line-height: 1.3;
+  --text-panel-title--letter-spacing: 0.01em;
+  --text-panel-title--font-weight: 600;
+  --text-metric-lg: 20px;
+  --text-metric-lg--line-height: 1.1;
+  --text-metric-lg--font-weight: 600;
+  --text-badge-status: 13px;
+  --text-badge-status--line-height: 1.0;
+  --text-badge-status--font-weight: 700;
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 1.4;
+  --text-body-sm--font-weight: 400;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 1.4;
+  --text-label-sm--font-weight: 500;
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 1.4;
+  --text-mono-sm--font-weight: 400;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-surface-canvas);
+    color: var(--color-ink-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}

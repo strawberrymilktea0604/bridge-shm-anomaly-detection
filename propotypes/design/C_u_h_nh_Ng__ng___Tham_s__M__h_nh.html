@@ -1,0 +1,466 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cấu hình Ngưỡng &amp; Tham số Mô hình — SHM Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6b59b0b781e9b7f0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface-canvas': '#F4F6F9',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F8FAFC',
+        'on-surface-subtle': '#475569',
+        'ink-primary': '#0F172A',
+        'ink-secondary': '#475569',
+        'ink-muted': '#64748B',
+        'border-default': '#DDE3EC',
+        'border-strong': '#94A3B8',
+        'primary': '#001B44',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#0F2D5E',
+        'secondary': '#334155',
+        'on-secondary': '#FFFFFF',
+        'status-green': '#15803D',
+        'on-status-green': '#FFFFFF',
+        'status-green-bg': '#DCFCE7',
+        'on-status-green-bg': '#15803D',
+        'status-yellow': '#B45309',
+        'on-status-yellow': '#FFFFFF',
+        'status-yellow-bg': '#FEF3C7',
+        'on-status-yellow-bg': '#B45309',
+        'status-red': '#B91C1C',
+        'on-status-red': '#FFFFFF',
+        'status-red-bg': '#FEE2E2',
+        'on-status-red-bg': '#B91C1C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        '2xl': '24px',
+      },
+      fontFamily: {
+        'title': ['"Inter"', 'sans-serif'],
+        'metric': ['"JetBrains Mono"', 'sans-serif'],
+        'badge': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'title-bar': ['15px', { lineHeight: '1.2', fontWeight: '600' }],
+        'panel-title': ['13px', { lineHeight: '1.3', letterSpacing: '0.01em', fontWeight: '600' }],
+        'metric-lg': ['20px', { lineHeight: '1.1', fontWeight: '600' }],
+        'badge-status': ['13px', { lineHeight: '1.0', fontWeight: '700' }],
+        'body-sm': ['12px', { lineHeight: '1.4', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.4', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '1.4', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'chart-update': '0ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'chart-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'chart-update': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-surface-canvas text-ink-primary font-body min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar (44px, shared shell) -->
+  <header class="bg-surface border-b border-border-default px-md min-h-[44px] flex flex-wrap items-center justify-between gap-md">
+    <div class="flex items-center gap-sm">
+      <span class="w-sm h-sm rounded-sm bg-primary inline-block" aria-hidden="true"></span>
+      <h1 class="font-title text-title-bar text-ink-primary" data-design-text-token="title-bar">
+        SHM Dashboard · Cầu 540 m &amp; WTG3
+      </h1>
+    </div>
+
+    <nav aria-label="Nhánh giám sát SHM">
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex items-center gap-xl">
+        <a href="../shm-dashboard/SHMDashboard.html" class="py-md px-xs border-b-2 border-transparent text-ink-secondary hover:text-ink-primary font-title text-panel-title focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong">
+          <span data-design-text-token="panel-title">Cầu dây văng 540 m (Live)</span>
+        </a>
+        <a href="../shm-wtg3/WTG3Replay.html" class="py-md px-xs border-b-2 border-transparent text-ink-secondary hover:text-ink-primary font-title text-panel-title focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong">
+          <span data-design-text-token="panel-title">MEMS thực địa WTG3 (Replay)</span>
+        </a>
+        <a href="../shm-alerts/AlertsDetail.html" class="py-md px-xs border-b-2 border-transparent text-ink-secondary hover:text-ink-primary font-title text-panel-title focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong">
+          <span data-design-text-token="panel-title">Cảnh báo &amp; Nhật ký</span>
+        </a>
+        <a href="../shm-settings/ModelConfig.html" aria-current="page" class="py-md px-xs border-b-2 border-primary text-primary font-title text-panel-title focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong">
+          <span data-design-text-token="panel-title">Cấu hình Tham số</span>
+        </a>
+        <a href="../shm-health/SystemParity.html" class="py-md px-xs border-b-2 border-transparent text-ink-secondary hover:text-ink-primary font-title text-panel-title focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong">
+          <span data-design-text-token="panel-title">Hệ thống &amp; Parity</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="flex items-center gap-md">
+      <a href="../shm-health/SystemParity.html" data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="WS: Connected" class="inline-flex items-center gap-xs text-ink-secondary hover:text-ink-primary">
+        <span class="w-sm h-sm rounded-full bg-status-green" aria-hidden="true"></span>
+        <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">WS: Connected</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Control & Save Strip -->
+  <section class="bg-surface-subtle border-b border-border-default px-md py-sm flex flex-wrap items-center justify-between gap-sm">
+    <div class="flex flex-wrap items-center gap-sm">
+      <label for="cfg-artifact" class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Tập đặc trưng:</label>
+      <select id="cfg-artifact" class="font-body text-body-sm bg-surface text-ink-primary border border-border-default rounded-sm px-sm py-xs focus:outline-none focus:border-border-strong focus-visible:ring-2 focus-visible:ring-primary">
+        <option value="bridge_60">traffic_invariant_no_redundant (60 đặc trưng · Cầu 540 m)</option>
+        <option value="wtg3_dyn17">dyn17 (17 đặc trưng · MEMS WTG3 ADXL355)</option>
+      </select>
+
+      <button id="btn-reset-defaults" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-md py-xs rounded-sm bg-surface text-ink-primary border border-border-default hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong">
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Khôi phục mặc định GĐ4–GĐ5</span>
+      </button>
+    </div>
+
+    <div class="flex items-center gap-sm">
+      <span id="save-feedback" hidden class="font-mono text-mono-sm text-status-green bg-status-green-bg border border-status-green px-sm py-xs rounded-sm">
+        Đã áp dụng cấu hình tham số mới
+      </span>
+      <a href="../shm-health/SystemParity.html" class="inline-flex items-center justify-center px-md py-xs rounded-sm bg-surface text-ink-primary border border-border-default hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong">
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Kiểm tra Parity →</span>
+      </a>
+      <button id="btn-save-config" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-md py-xs rounded-sm bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong transition-colors duration-state-change">
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Lưu &amp; Áp dụng tham số</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Main Content Grid (60% Left Parameters / 40% Right Impact Preview) -->
+  <main class="flex-1 p-md grid grid-cols-1 lg:grid-cols-[6fr_4fr] gap-md">
+
+    <!-- Left Column: 3 Model & Filter Configuration Cards -->
+    <div class="flex flex-col gap-md">
+
+      <!-- Card 1: OCSVM (Mô hình phát hiện chính) -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-default rounded p-md flex flex-col gap-sm">
+        <header class="flex items-center justify-between gap-sm border-b border-border-default pb-xs">
+          <h2 class="font-title text-panel-title text-ink-primary" data-design-text-token="panel-title">
+            1. One-Class SVM (OCSVM) — Mô hình phát hiện chính
+          </h2>
+          <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">RBF Kernel</span>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-md pt-xs">
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <label for="ocsvm-nu" class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Tham số nu (ν)</label>
+              <span id="val-ocsvm-nu" class="font-mono text-mono-sm text-ink-primary tabular-nums" data-design-text-token="mono-sm">0.010</span>
+            </div>
+            <input id="ocsvm-nu" type="range" min="0.005" max="0.050" step="0.005" value="0.010" class="w-full accent-primary cursor-pointer">
+            <span class="font-body text-body-sm text-ink-muted" data-design-text-token="body-sm">Tỷ lệ biên ngoại lai huấn luyện</span>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="ocsvm-gamma" class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Hệ số gamma (γ)</label>
+            <select id="ocsvm-gamma" class="font-mono text-mono-sm bg-surface text-ink-primary border border-border-default rounded-sm px-sm py-xs focus:outline-none focus:border-border-strong focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="scale" selected>scale (1 / (n_features · Var))</option>
+              <option value="auto">auto (1 / n_features)</option>
+              <option value="0.05">0.05 (cố định)</option>
+            </select>
+            <span class="font-body text-body-sm text-ink-muted" data-design-text-token="body-sm">Độ rộng nhân RBF</span>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <label for="tau-mult" class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Ngưỡng chuẩn hóa τ</label>
+              <span id="val-tau-mult" class="font-mono text-mono-sm text-status-red tabular-nums" data-design-text-token="mono-sm">1,00x</span>
+            </div>
+            <input id="tau-mult" type="range" min="0.80" max="1.50" step="0.05" value="1.00" class="w-full accent-primary cursor-pointer">
+            <span class="font-body text-body-sm text-ink-muted" data-design-text-token="body-sm">Hiệu chuẩn trên phân vị p99</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2: PCA (Mô hình đối chiếu Phi & Q) -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-default rounded p-md flex flex-col gap-sm">
+        <header class="flex items-center justify-between gap-sm border-b border-border-default pb-xs">
+          <h2 class="font-title text-panel-title text-ink-primary" data-design-text-token="panel-title">
+            2. Phân tích thành phần chính (PCA Phi &amp; SPE Q) — Đối chiếu
+          </h2>
+          <span class="font-mono text-mono-sm text-ink-muted" data-design-text-token="mono-sm">Phụ trợ chẩn đoán</span>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-md pt-xs items-start">
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <label for="pca-var" class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Phương sai giữ lại</label>
+              <span id="val-pca-var" class="font-mono text-mono-sm text-ink-primary tabular-nums" data-design-text-token="mono-sm">95%</span>
+            </div>
+            <input id="pca-var" type="range" min="85" max="99" step="1" value="95" class="w-full accent-primary cursor-pointer">
+            <span class="font-body text-body-sm text-ink-muted" data-design-text-token="body-sm">Số chiều không gian con chuẩn</span>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="pca-quantile" class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Mốc phân vị hiệu chuẩn</label>
+            <select id="pca-quantile" class="font-mono text-mono-sm bg-surface text-ink-primary border border-border-default rounded-sm px-sm py-xs focus:outline-none focus:border-border-strong focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="p99" selected>p99 (Khuyến nghị GĐ4)</option>
+              <option value="p95">p95 (Nhạy cao hơn)</option>
+            </select>
+            <span class="font-body text-body-sm text-ink-muted" data-design-text-token="body-sm">Khóa phân vị tập normal_val</span>
+          </div>
+
+          <div class="flex flex-col gap-xs pt-md">
+            <label class="inline-flex items-center gap-xs cursor-pointer select-none">
+              <input id="pca-log-default" type="checkbox" class="rounded-sm border-border-strong text-primary focus:ring-border-strong">
+              <span class="font-label text-label-sm text-ink-primary" data-design-text-token="label-sm">Mặc định bật thang log cho PCA Phi</span>
+            </label>
+            <span class="font-body text-body-sm text-ink-muted" data-design-text-token="body-sm">Tránh ép bẹp đường OCSVM khi đứt dây</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3: StreamAlarmFilter(k, m) & Feature Window -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-default rounded p-md flex flex-col gap-sm flex-1">
+        <header class="flex items-center justify-between gap-sm border-b border-border-default pb-xs">
+          <h2 class="font-title text-panel-title text-ink-primary" data-design-text-token="panel-title">
+            3. Bộ lọc cảnh báo luồng StreamAlarmFilter(k, m) &amp; Cửa sổ trích xuất
+          </h2>
+          <span id="badge-km-rule" class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">k/m = 2/3</span>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-md pt-xs">
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <label for="filter-k" class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Ngưỡng kích hoạt k</label>
+              <span id="val-filter-k" class="font-mono text-mono-sm text-ink-primary tabular-nums" data-design-text-token="mono-sm">2</span>
+            </div>
+            <input id="filter-k" type="range" min="1" max="5" step="1" value="2" class="w-full accent-primary cursor-pointer">
+            <span class="font-body text-body-sm text-ink-muted" data-design-text-token="body-sm">Số cửa sổ vượt τ để bật RED</span>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <label for="filter-m" class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Cửa sổ trượt m</label>
+              <span id="val-filter-m" class="font-mono text-mono-sm text-ink-primary tabular-nums" data-design-text-token="mono-sm">3</span>
+            </div>
+            <input id="filter-m" type="range" min="2" max="7" step="1" value="3" class="w-full accent-primary cursor-pointer">
+            <span class="font-body text-body-sm text-ink-muted" data-design-text-token="body-sm">Độ dài hàng đợi lịch sử gần nhất</span>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Cửa sổ tín hiệu (W / step)</span>
+            <div class="font-mono text-mono-sm text-ink-primary bg-surface-subtle border border-border-default rounded-sm px-sm py-xs tabular-nums" data-design-text-token="mono-sm">
+              W = 30 s (3.000 mẫu) · 1,0 s
+            </div>
+            <label class="inline-flex items-center gap-xs cursor-pointer select-none pt-xs">
+              <input id="filter-auto-reset" type="checkbox" checked class="rounded-sm border-border-strong text-primary focus:ring-border-strong">
+              <span class="font-label text-label-sm text-ink-primary" data-design-text-token="label-sm">Tự reset() khi đổi filename WTG3</span>
+            </label>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Right Column: Live Impact Preview on GĐ5 Benchmarks -->
+    <div class="flex flex-col gap-md">
+      <!-- Impact Metrics Pair -->
+      <div class="grid grid-cols-2 gap-md">
+        <article data-component-id="card-metric" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-default rounded px-md py-sm flex flex-col justify-between gap-xs">
+          <div class="flex items-center justify-between">
+            <h3 class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">FAR Holdout dự kiến</h3>
+            <span class="font-mono text-mono-sm text-ink-muted" data-design-text-token="mono-sm">778 cửa sổ</span>
+          </div>
+          <div class="flex items-baseline gap-sm">
+            <span id="preview-far" class="font-metric text-metric-lg text-status-green tabular-nums" data-design-text-token="metric-lg">0,00%</span>
+            <span id="preview-far-note" class="font-mono text-mono-sm text-ink-muted" data-design-text-token="mono-sm">Đạt chuẩn GĐ5</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-metric" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-default rounded px-md py-sm flex flex-col justify-between gap-xs">
+          <div class="flex items-center justify-between">
+            <h3 class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Độ trễ TRANS_D3_CUT</h3>
+            <span class="font-mono text-mono-sm text-ink-muted" data-design-text-token="mono-sm">Đứt dây 4030</span>
+          </div>
+          <div class="flex items-baseline gap-sm">
+            <span id="preview-latency" class="font-metric text-metric-lg text-ink-primary tabular-nums" data-design-text-token="metric-lg">2,0 s</span>
+            <span id="preview-latency-note" class="font-mono text-mono-sm text-ink-muted" data-design-text-token="mono-sm">Khớp t = 47,0 s</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Simulation Preview Chart -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-default rounded p-md flex flex-col gap-sm flex-1">
+        <header class="flex items-center justify-between gap-sm">
+          <h2 class="font-title text-panel-title text-ink-primary" data-design-text-token="panel-title">
+            Mô phỏng điểm chuyển trạng thái (TRANS_BASE_TO_D3_CUT)
+          </h2>
+          <span id="preview-alarm-pill" class="font-mono text-mono-sm text-status-red tabular-nums" data-design-text-token="mono-sm">RED @ 47,0 s</span>
+        </header>
+
+        <div class="relative flex-1 min-h-[240px]">
+          <canvas id="preview-chart" class="w-full h-full"></canvas>
+        </div>
+
+        <div class="bg-surface-subtle border border-border-default rounded-sm p-sm">
+          <p id="preview-summary" class="font-body text-body-sm text-ink-secondary" data-design-text-token="body-sm">
+            Với cấu hình <strong>k/m = 2/3</strong> và ngưỡng <strong>τ = 1,00x</strong>, hệ thống giữ 0% báo động giả trước xe tải nặng và kích hoạt cảnh báo đỏ sau 2,0 s kể từ mốc đứt dây 45,0 s.
+          </p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const nuEl = document.getElementById('ocsvm-nu');
+      const tauEl = document.getElementById('tau-mult');
+      const pcaVarEl = document.getElementById('pca-var');
+      const kEl = document.getElementById('filter-k');
+      const mEl = document.getElementById('filter-m');
+
+      const labels = ['42s', '43s', '44s', '45s', '46s', '47s', '48s', '49s', '50s'];
+      const scores = [0.43, 0.46, 0.44, 0.50, 2.15, 2.41, 2.68, 2.54, 2.61];
+
+      const thresholdPlugin = {
+        id: 'thresholdLine',
+        afterDraw(chart, args, opts) {
+          const yScale = chart.scales.y;
+          const ctx = chart.ctx;
+          const y = yScale.getPixelForValue(opts.yValue);
+          if (y < chart.chartArea.top || y > chart.chartArea.bottom) return;
+          ctx.save();
+          ctx.beginPath();
+          ctx.setLineDash([5, 4]);
+          ctx.strokeStyle = '#B91C1C';
+          ctx.lineWidth = 1.5;
+          ctx.moveTo(chart.chartArea.left, y);
+          ctx.lineTo(chart.chartArea.right, y);
+          ctx.stroke();
+          ctx.fillStyle = '#B91C1C';
+          ctx.font = '600 11px Inter, sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(`Ngưỡng τ = ${opts.yValue.toFixed(2)}`, chart.chartArea.right - 4, y - 5);
+          ctx.restore();
+        }
+      };
+
+      const previewChart = new Chart(document.getElementById('preview-chart').getContext('2d'), {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [{
+            label: 'OCSVM norm_score',
+            data: scores,
+            borderColor: '#001B44',
+            borderWidth: 2,
+            pointRadius: 0,
+            tension: 0.1
+          }]
+        },
+        options: {
+          animation: false,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            thresholdLine: { yValue: 1.0 }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: '#64748B', font: { family: 'JetBrains Mono, monospace', size: 11 } } },
+            y: { grid: { color: 'rgba(15, 23, 42, 0.06)' }, ticks: { color: '#64748B', font: { family: 'JetBrains Mono, monospace', size: 11 } }, min: 0, max: 3.0 }
+          }
+        },
+        plugins: [thresholdPlugin]
+      });
+
+      function syncPreview() {
+        const nu = parseFloat(nuEl.value);
+        const tau = parseFloat(tauEl.value);
+        const pcaVar = parseInt(pcaVarEl.value, 10);
+        let k = parseInt(kEl.value, 10);
+        let m = parseInt(mEl.value, 10);
+        if (k > m) {
+          m = k;
+          mEl.value = String(m);
+        }
+
+        document.getElementById('val-ocsvm-nu').textContent = nu.toFixed(3);
+        document.getElementById('val-tau-mult').textContent = `${tau.toFixed(2).replace('.', ',')}x`;
+        document.getElementById('val-pca-var').textContent = `${pcaVar}%`;
+        document.getElementById('val-filter-k').textContent = String(k);
+        document.getElementById('val-filter-m').textContent = String(m);
+        document.getElementById('badge-km-rule').textContent = `k/m = ${k}/${m}`;
+
+        const farVal = (k === 1 || tau < 0.9) ? (k === 1 && tau < 0.9 ? '1,28%' : '0,38%') : '0,00%';
+        const farEl = document.getElementById('preview-far');
+        farEl.textContent = farVal;
+        farEl.className = farVal === '0,00%'
+          ? 'font-metric text-metric-lg text-status-green tabular-nums'
+          : 'font-metric text-metric-lg text-status-yellow tabular-nums';
+        document.getElementById('preview-far-note').textContent = farVal === '0,00%' ? 'Đạt chuẩn GĐ5' : 'Nguy cơ nhiễu xe nặng';
+
+        const latSec = k.toFixed(1).replace('.', ',');
+        const redTime = (45 + k).toFixed(1).replace('.', ',');
+        document.getElementById('preview-latency').textContent = `${latSec} s`;
+        document.getElementById('preview-latency-note').textContent = `Khớp t = ${redTime} s`;
+        document.getElementById('preview-alarm-pill').textContent = `RED @ ${redTime} s`;
+
+        document.getElementById('preview-summary').innerHTML =
+          `Với cấu hình <strong>k/m = ${k}/${m}</strong> và ngưỡng <strong>τ = ${tau.toFixed(2).replace('.', ',')}x</strong>, tỷ lệ báo động giả Holdout dự kiến là <strong>${farVal}</strong> và cảnh báo đỏ kích hoạt sau <strong>${latSec} s</strong> kể từ mốc đứt dây 45,0 s.`;
+
+        previewChart.options.plugins.thresholdLine.yValue = tau;
+        previewChart.update('none');
+      }
+
+      [nuEl, tauEl, pcaVarEl, kEl, mEl].forEach(el => el.addEventListener('input', syncPreview));
+
+      document.getElementById('btn-reset-defaults').addEventListener('click', () => {
+        nuEl.value = '0.010';
+        tauEl.value = '1.00';
+        pcaVarEl.value = '95';
+        kEl.value = '2';
+        mEl.value = '3';
+        document.getElementById('ocsvm-gamma').value = 'scale';
+        document.getElementById('pca-quantile').value = 'p99';
+        document.getElementById('pca-log-default').checked = false;
+        document.getElementById('filter-auto-reset').checked = true;
+        syncPreview();
+      });
+
+      document.getElementById('btn-save-config').addEventListener('click', () => {
+        const fb = document.getElementById('save-feedback');
+        fb.hidden = false;
+        setTimeout(() => { fb.hidden = true; }, 3500);
+      });
+
+      syncPreview();
+    })();
+  </script>
+
+
+</body></html>

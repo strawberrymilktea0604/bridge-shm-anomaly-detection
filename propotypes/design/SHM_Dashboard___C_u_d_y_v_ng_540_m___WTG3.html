@@ -1,0 +1,1173 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHM Dashboard — Cầu dây văng 540 m &amp; MEMS WTG3</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6b59b0b781e9b7f0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface-canvas': '#F4F6F9',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F8FAFC',
+        'on-surface-subtle': '#475569',
+        'ink-primary': '#0F172A',
+        'ink-secondary': '#475569',
+        'ink-muted': '#64748B',
+        'border-default': '#DDE3EC',
+        'border-strong': '#94A3B8',
+        'primary': '#001B44',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#0F2D5E',
+        'secondary': '#334155',
+        'on-secondary': '#FFFFFF',
+        'status-green': '#15803D',
+        'on-status-green': '#FFFFFF',
+        'status-green-bg': '#DCFCE7',
+        'on-status-green-bg': '#15803D',
+        'status-yellow': '#B45309',
+        'on-status-yellow': '#FFFFFF',
+        'status-yellow-bg': '#FEF3C7',
+        'on-status-yellow-bg': '#B45309',
+        'status-red': '#B91C1C',
+        'on-status-red': '#FFFFFF',
+        'status-red-bg': '#FEE2E2',
+        'on-status-red-bg': '#B91C1C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        '2xl': '24px',
+      },
+      fontFamily: {
+        'title': ['"Inter"', 'sans-serif'],
+        'metric': ['"JetBrains Mono"', 'sans-serif'],
+        'badge': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'title-bar': ['15px', { lineHeight: '1.2', fontWeight: '600' }],
+        'panel-title': ['13px', { lineHeight: '1.3', letterSpacing: '0.01em', fontWeight: '600' }],
+        'metric-lg': ['20px', { lineHeight: '1.1', fontWeight: '600' }],
+        'badge-status': ['13px', { lineHeight: '1.0', fontWeight: '700' }],
+        'body-sm': ['12px', { lineHeight: '1.4', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '1.4', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '1.4', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'chart-update': '0ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'chart-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'chart-update': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-surface-canvas text-ink-primary font-body min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar (44px) -->
+  <header class="bg-surface border-b border-border-default px-md min-h-[44px] flex flex-wrap items-center justify-between gap-md">
+    <div class="flex items-center gap-sm">
+      <span class="w-sm h-sm rounded-sm bg-primary inline-block" aria-hidden="true"></span>
+      <h1 class="font-title text-title-bar text-ink-primary" data-design-text-token="title-bar">
+        SHM Dashboard · Cầu 540 m &amp; WTG3
+      </h1>
+    </div>
+
+    <!-- Center 2 Horizontal Tabs -->
+    <nav aria-label="Nhánh giám sát SHM">
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" role="tablist" aria-label="Nhánh giám sát SHM" class="flex items-center gap-xl">
+        <button role="tab" id="tab-btn-bridge" aria-selected="true" aria-controls="panel-bridge" tabindex="0" class="py-md px-xs border-b-2 border-primary text-primary font-title text-panel-title focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong">
+          <span data-design-text-token="panel-title">Cầu dây văng 540 m (Live)</span>
+        </button>
+        <a href="../shm-wtg3/WTG3Replay.html" class="py-md px-xs border-b-2 border-transparent text-ink-secondary hover:text-ink-primary font-title text-panel-title focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong">
+          <span data-design-text-token="panel-title">MEMS thực địa WTG3 (Replay)</span>
+        </a>
+        <a href="../shm-alerts/AlertsDetail.html" class="py-md px-xs border-b-2 border-transparent text-ink-secondary hover:text-ink-primary font-title text-panel-title focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong">
+          <span data-design-text-token="panel-title">Cảnh báo &amp; Nhật ký</span>
+        </a>
+        <a href="../shm-settings/ModelConfig.html" class="py-md px-xs border-b-2 border-transparent text-ink-secondary hover:text-ink-primary font-title text-panel-title focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong">
+          <span data-design-text-token="panel-title">Cấu hình Tham số</span>
+        </a>
+        <a href="../shm-health/SystemParity.html" class="py-md px-xs border-b-2 border-transparent text-ink-secondary hover:text-ink-primary font-title text-panel-title focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong">
+          <span data-design-text-token="panel-title">Hệ thống &amp; Parity</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Right WS Connection Status -->
+    <div class="flex items-center gap-md">
+      <a href="../shm-health/SystemParity.html" id="ws-status-badge" data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="WS: Connected" class="inline-flex items-center gap-xs text-ink-secondary hover:text-ink-primary">
+        <span id="ws-status-dot" class="w-sm h-sm rounded-full bg-status-green" aria-hidden="true"></span>
+        <span id="ws-status-text" class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">WS: Connected</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- TAB 1: CẦU DÂY VĂNG 540 M (LIVE) -->
+  <main id="panel-bridge" role="tabpanel" aria-labelledby="tab-btn-bridge" class="flex-1 flex flex-col">
+    <!-- Control Strip (48px) -->
+    <section class="bg-surface-subtle border-b border-border-default px-md py-sm flex flex-wrap items-center justify-between gap-sm">
+      <div class="flex flex-wrap items-center gap-sm">
+        <label for="bridge-scenario" class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Kịch bản:</label>
+        <select id="bridge-scenario" class="font-body text-body-sm bg-surface text-ink-primary border border-border-default rounded-sm px-sm py-xs focus:outline-none focus:border-border-strong focus-visible:ring-2 focus-visible:ring-primary">
+          <option value="TRANS_BASE_TO_D3_CUT">TRANS_BASE_TO_D3_CUT (Đứt dây 4030 @ 45,0 s)</option>
+          <option value="BASE_HEAVY">BASE_HEAVY (Xe tải nặng ≥ 1.500 kN)</option>
+          <option value="D1_T20">D1_T20 (Chùng 20% lực căng dây 4030)</option>
+          <option value="D2_T45">D2_T45 (Chùng 45% lực căng dây 4030)</option>
+        </select>
+
+        <button id="btn-bridge-start" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-md py-xs rounded-sm bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Bắt đầu</span>
+        </button>
+
+        <button id="btn-bridge-pause" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" disabled class="inline-flex items-center justify-center px-md py-xs rounded-sm bg-surface text-ink-primary border border-border-default hover:bg-surface-subtle disabled:opacity-50 disabled:cursor-not-allowed">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Tạm dừng</span>
+        </button>
+
+        <button id="btn-bridge-reset" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-md py-xs rounded-sm bg-surface text-ink-primary border border-border-default hover:bg-surface-subtle">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Đặt lại</span>
+        </button>
+
+        <div class="inline-flex items-center border border-border-default rounded-sm overflow-hidden bg-surface" role="group" aria-label="Tốc độ phát">
+          <button id="btn-speed-1x" type="button" aria-pressed="true" class="px-sm py-xs font-mono text-mono-sm bg-primary text-on-primary tabular-nums">1x</button>
+          <button id="btn-speed-2x" type="button" aria-pressed="false" class="px-sm py-xs font-mono text-mono-sm bg-surface text-ink-primary hover:bg-surface-subtle tabular-nums">2x</button>
+        </div>
+      </div>
+
+      <!-- Right Status & Metrics -->
+      <div class="flex flex-wrap items-center gap-md">
+        <span id="bridge-alarm-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-sm px-md py-xs rounded-sm bg-status-green-bg text-on-status-green-bg border border-status-green">
+          <span id="bridge-alarm-dot" class="w-sm h-sm rounded-full bg-status-green" aria-hidden="true"></span>
+          <span id="bridge-alarm-text" class="font-badge text-badge-status uppercase" data-design-text-token="badge-status">BÌNH THƯỜNG</span>
+        </span>
+
+        <span id="bridge-km-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center px-sm py-xs rounded-sm bg-surface text-ink-primary border border-border-default">
+          <span id="bridge-km-text" class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">k/m: 0/3</span>
+        </span>
+
+        <span class="font-mono text-mono-sm text-ink-secondary tabular-nums" data-design-text-token="mono-sm">
+          t = <span id="bridge-time-val">--.-</span> s
+        </span>
+        <span class="font-mono text-mono-sm text-ink-secondary tabular-nums" data-design-text-token="mono-sm">
+          CPU: <span id="bridge-cpu-val">--</span> ms
+        </span>
+      </div>
+    </section>
+
+    <!-- Main Grid Tab 1 -->
+    <div class="flex-1 p-md flex flex-col gap-md">
+      <!-- Top Row (46%): 50% / 50% -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-md">
+        <!-- Left: Bridge SVG Diagram (10 sensors + 4 metrics) -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-default rounded p-md flex flex-col justify-between gap-sm">
+          <header class="flex items-center justify-between gap-sm">
+            <h2 class="font-title text-panel-title text-ink-primary" data-design-text-token="panel-title">
+              Sơ đồ mặt đứng cầu dây văng 540 m (120 : 300 : 120 m)
+            </h2>
+            <span class="font-mono text-mono-sm text-ink-muted" data-design-text-token="mono-sm">10 kênh · 100 Hz</span>
+          </header>
+
+          <!-- Pure Technical SVG -->
+          <div class="w-full flex items-center justify-center bg-surface-subtle border border-border-default rounded-sm px-sm py-xs">
+            <svg id="bridge-svg" viewBox="0 0 640 210" class="w-full h-[185px]" role="img" aria-label="Sơ đồ mặt đứng cầu dây văng 540 m với 10 điểm cảm biến">
+              <!-- Ground / Pier baseline -->
+              <line x1="20" y1="168" x2="620" y2="168" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 3"></line>
+              <!-- Left & Right Abutments -->
+              <rect x="44" y="142" width="12" height="26" fill="#DDE3EC" stroke="#475569" stroke-width="1"></rect>
+              <rect x="584" y="142" width="12" height="26" fill="#DDE3EC" stroke="#475569" stroke-width="1"></rect>
+
+              <!-- Semi-fan stay cables (subtle #94A3B8, 1px) -->
+              <!-- Tower 1 (x=170, top y=42, deck y=142) -->
+              <g stroke="#94A3B8" stroke-width="1">
+                <line x1="170" y1="46" x2="68" y2="142"></line>
+                <line x1="170" y1="54" x2="96" y2="142"></line>
+                <line x1="170" y1="62" x2="124" y2="142"></line>
+                <line x1="170" y1="54" x2="216" y2="142"></line>
+                <line x1="170" y1="46" x2="246" y2="142"></line>
+                <line x1="170" y1="42" x2="276" y2="142"></line>
+              </g>
+              <!-- Tower 2 (x=470, top y=42, deck y=142) -->
+              <g stroke="#94A3B8" stroke-width="1">
+                <line x1="470" y1="42" x2="364" y2="142"></line>
+                <line x1="470" y1="46" x2="394" y2="142"></line>
+                <line x1="470" y1="54" x2="424" y2="142"></line>
+                <line x1="470" y1="62" x2="516" y2="142"></line>
+                <line x1="470" y1="54" x2="544" y2="142"></line>
+                <line x1="470" y1="46" x2="572" y2="142"></line>
+              </g>
+
+              <!-- Highlighted Reference Cable 4020 (T1) -->
+              <line id="cable-4020" x1="170" y1="42" x2="294" y2="142" stroke="#334155" stroke-width="1.8"></line>
+              <text x="234" y="82" fill="#334155" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">4020 (chuẩn)</text>
+
+              <!-- Highlighted Monitored Cable 4030 (T2) -->
+              <line id="cable-4030" x1="470" y1="42" x2="346" y2="142" stroke="#001B44" stroke-width="2"></line>
+              <text id="label-cable-4030" x="382" y="82" fill="#001B44" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">4030</text>
+
+              <!-- Towers T1 & T2 -->
+              <rect x="165" y="34" width="10" height="134" fill="#FFFFFF" stroke="#001B44" stroke-width="1.6"></rect>
+              <rect x="465" y="34" width="10" height="134" fill="#FFFFFF" stroke="#001B44" stroke-width="1.6"></rect>
+              <text x="163" y="26" fill="#0F172A" font-family="Inter, sans-serif" font-size="11" font-weight="600">T1</text>
+              <text x="463" y="26" fill="#0F172A" font-family="Inter, sans-serif" font-size="11" font-weight="600">T2</text>
+
+              <!-- Bridge Deck (120:300:120 -> 50..170..470..590) -->
+              <rect x="50" y="139" width="540" height="6" fill="#FFFFFF" stroke="#001B44" stroke-width="1.5"></rect>
+
+              <!-- 10 Sensor Nodes (r=4, white fill, #001B44 stroke 1.5px) -->
+              <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#475569">
+                <!-- 1. ay_side_L -->
+                <circle id="sens-ay_side_L" cx="110" cy="142" r="4" fill="#FFFFFF" stroke="#001B44" stroke-width="1.5"></circle>
+                <text x="82" y="162">ay_side_L</text>
+
+                <!-- 2. ax_T1_top & 3. ay_T1_top -->
+                <circle id="sens-ax_T1_top" cx="170" cy="38" r="4" fill="#FFFFFF" stroke="#001B44" stroke-width="1.5"></circle>
+                <text x="180" y="34">ax/ay_T1</text>
+
+                <!-- 4. at_cab_4020 -->
+                <circle id="sens-at_cab_4020" cx="232" cy="92" r="4" fill="#FFFFFF" stroke="#001B44" stroke-width="1.5"></circle>
+
+                <!-- 5. ay_main_Q1 -->
+                <circle id="sens-ay_main_Q1" cx="245" cy="142" r="4" fill="#FFFFFF" stroke="#001B44" stroke-width="1.5"></circle>
+                <text x="218" y="162">ay_Q1</text>
+
+                <!-- 6. ay_main_mid -->
+                <circle id="sens-ay_main_mid" cx="320" cy="142" r="4" fill="#FFFFFF" stroke="#001B44" stroke-width="1.5"></circle>
+                <text x="292" y="162">ay_mid</text>
+
+                <!-- 7. ay_main_Q3 -->
+                <circle id="sens-ay_main_Q3" cx="395" cy="142" r="4" fill="#FFFFFF" stroke="#001B44" stroke-width="1.5"></circle>
+                <text x="372" y="162">ay_Q3</text>
+
+                <!-- 8. at_cab_4030 -->
+                <circle id="sens-at_cab_4030" cx="408" cy="92" r="4" fill="#FFFFFF" stroke="#001B44" stroke-width="1.5"></circle>
+
+                <!-- 9. ax_T2_top & 10. ay_T2_top -->
+                <circle id="sens-ax_T2_top" cx="470" cy="38" r="4" fill="#FFFFFF" stroke="#001B44" stroke-width="1.5"></circle>
+                <text x="480" y="34">ax/ay_T2</text>
+
+                <!-- ay_side_R -->
+                <circle id="sens-ay_side_R" cx="530" cy="142" r="4" fill="#FFFFFF" stroke="#001B44" stroke-width="1.5"></circle>
+                <text x="502" y="162">ay_side_R</text>
+              </g>
+
+              <!-- Span dimension labels -->
+              <text x="95" y="186" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">120 m</text>
+              <text x="304" y="186" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">300 m</text>
+              <text x="515" y="186" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="10">120 m</text>
+            </svg>
+          </div>
+
+          <!-- 4 Key Metrics Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 border border-border-default rounded-sm divide-y sm:divide-y-0 sm:divide-x divide-border-default bg-surface">
+            <div class="px-sm py-xs">
+              <div class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">f_cab_4030</div>
+              <div class="font-metric text-metric-lg text-ink-primary tabular-nums" data-design-text-token="metric-lg">
+                <span id="val-f4030">--</span> <span class="font-mono text-mono-sm text-ink-muted">Hz</span>
+              </div>
+            </div>
+            <div class="px-sm py-xs">
+              <div class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">f_cab_4020</div>
+              <div class="font-metric text-metric-lg text-ink-primary tabular-nums" data-design-text-token="metric-lg">
+                <span id="val-f4020">--</span> <span class="font-mono text-mono-sm text-ink-muted">Hz</span>
+              </div>
+            </div>
+            <div class="px-sm py-xs">
+              <div class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">f_m1 (nhịp chính)</div>
+              <div class="font-metric text-metric-lg text-ink-primary tabular-nums" data-design-text-token="metric-lg">
+                <span id="val-fm1">--</span> <span class="font-mono text-mono-sm text-ink-muted">Hz</span>
+              </div>
+            </div>
+            <div class="px-sm py-xs">
+              <div class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">RMS giữa nhịp</div>
+              <div class="font-metric text-metric-lg text-ink-primary tabular-nums" data-design-text-token="metric-lg">
+                <span id="val-rms">--</span> <span class="font-mono text-mono-sm text-ink-muted">m/s²</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right: Waveform & FFT Spectrum Card -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-default rounded p-md flex flex-col gap-sm">
+          <header class="flex items-center justify-between gap-sm">
+            <h2 id="signal-panel-title" class="font-title text-panel-title text-ink-primary" data-design-text-token="panel-title">
+              Sóng gia tốc dây 4030 &amp; giữa nhịp (10 Hz)
+            </h2>
+            <div class="inline-flex items-center gap-xs bg-surface-subtle p-xs rounded-sm border border-border-default" role="tablist" aria-label="Chế độ đồ thị tín hiệu">
+              <button id="pill-waveform" role="tab" aria-selected="true" type="button" class="px-sm py-xs rounded-sm bg-surface text-primary border border-border-default font-label text-label-sm">Sóng gia tốc</button>
+              <button id="pill-fft" role="tab" aria-selected="false" type="button" class="px-sm py-xs rounded-sm text-ink-secondary hover:text-ink-primary font-label text-label-sm">Phổ FFT</button>
+            </div>
+          </header>
+
+          <div class="relative flex-1 min-h-[245px]">
+            <canvas id="waveform-chart" class="w-full h-full"></canvas>
+            <canvas id="fft-chart" class="w-full h-full" hidden></canvas>
+            <div id="signal-empty-overlay" class="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <span class="bg-surface px-md py-xs border border-border-default rounded-sm font-body text-body-sm text-ink-muted" data-design-text-token="body-sm">
+                Nhấn Bắt đầu để chạy luồng mô phỏng
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Bottom Row (54%): 70% / 30% -->
+      <div class="grid grid-cols-1 lg:grid-cols-[7fr_3fr] gap-md flex-1">
+        <!-- Left (70%): Anomaly Score Chart -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-default rounded p-md flex flex-col gap-sm">
+          <header class="flex flex-wrap items-center justify-between gap-sm">
+            <div class="flex items-center gap-md">
+              <h2 class="font-title text-panel-title text-ink-primary" data-design-text-token="panel-title">
+                Điểm bất thường (norm_score vs ngưỡng p99 τ = 1,0)
+              </h2>
+              <span class="font-mono text-mono-sm text-ink-primary tabular-nums" data-design-text-token="mono-sm">
+                OCSVM: <strong id="val-ocsvm">--</strong>
+              </span>
+            </div>
+            <label class="inline-flex items-center gap-xs cursor-pointer select-none">
+              <input id="toggle-pca-phi" type="checkbox" class="rounded-sm border-border-strong text-primary focus:ring-border-strong">
+              <span class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Hiện thêm PCA Phi (thang log)</span>
+            </label>
+          </header>
+
+          <div class="relative flex-1 min-h-[250px]">
+            <canvas id="score-chart" class="w-full h-full"></canvas>
+            <div id="score-empty-overlay" class="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <span class="bg-surface px-md py-xs border border-border-default rounded-sm font-body text-body-sm text-ink-muted" data-design-text-token="body-sm">
+                Nhấn Bắt đầu để chạy luồng mô phỏng
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right (30%): Event Log (6 latest rows) -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-default rounded p-md flex flex-col gap-sm">
+          <header class="flex items-center justify-between gap-sm">
+            <h2 class="font-title text-panel-title text-ink-primary" data-design-text-token="panel-title">
+              Nhật ký sự kiện
+            </h2>
+            <a href="../shm-alerts/AlertsDetail.html" class="font-label text-label-sm text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-strong rounded-sm" data-design-text-token="label-sm">
+              Xem chi tiết →
+            </a>
+          </header>
+
+          <div data-component-id="table-compact" data-component-type="table" data-component-variant="compact" class="flex-1 overflow-hidden border border-border-default rounded-sm bg-surface">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-border-default">
+                <tr>
+                  <th scope="col" class="py-xs px-sm font-label text-label-sm text-ink-secondary w-[64px]">
+                    <span data-design-text-token="label-sm">Thời gian</span>
+                  </th>
+                  <th scope="col" class="py-xs px-sm font-label text-label-sm text-ink-secondary w-[88px]">
+                    <span data-design-text-token="label-sm">Trạng thái</span>
+                  </th>
+                  <th scope="col" class="py-xs px-sm font-label text-label-sm text-ink-secondary">
+                    <span data-design-text-token="label-sm">Mô tả</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="bridge-log-body" class="divide-y divide-border-default">
+                <tr>
+                  <td colspan="3" class="py-md px-sm text-center font-body text-body-sm text-ink-muted" data-design-text-token="body-sm">
+                    Chưa có sự kiện. Nhấn Bắt đầu để quan trắc.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <!-- TAB 2: MEMS THỰC ĐỊA WTG3 (REPLAY) -->
+  <main id="panel-wtg3" role="tabpanel" aria-labelledby="tab-btn-wtg3" hidden class="flex-1 flex flex-col">
+    <!-- Control Strip -->
+    <section class="bg-surface-subtle border-b border-border-default px-md py-sm flex flex-wrap items-center justify-between gap-sm">
+      <div class="flex flex-wrap items-center gap-sm">
+        <label for="wtg3-segment" class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Đoạn phát lại:</label>
+        <select id="wtg3-segment" class="font-body text-body-sm bg-surface text-ink-primary border border-border-default rounded-sm px-sm py-xs focus:outline-none focus:border-border-strong focus-visible:ring-2 focus-visible:ring-primary">
+          <option value="holdout_then_shock">holdout_then_shock (778 Holdout → 375 Va đập)</option>
+          <option value="test_normal_holdout">test_normal_holdout (778 cửa sổ)</option>
+          <option value="field_install_shock">field_install_shock (375 cửa sổ)</option>
+          <option value="field_parked">field_parked (219 cửa sổ)</option>
+        </select>
+
+        <button id="btn-wtg3-start" type="button" class="inline-flex items-center justify-center px-md py-xs rounded-sm bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Bắt đầu</span>
+        </button>
+        <button id="btn-wtg3-pause" type="button" disabled class="inline-flex items-center justify-center px-md py-xs rounded-sm bg-surface text-ink-primary border border-border-default hover:bg-surface-subtle disabled:opacity-50">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Tạm dừng</span>
+        </button>
+        <button id="btn-wtg3-reset" type="button" class="inline-flex items-center justify-center px-md py-xs rounded-sm bg-surface text-ink-primary border border-border-default hover:bg-surface-subtle">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Đặt lại</span>
+        </button>
+
+        <div class="inline-flex items-center border border-border-default rounded-sm overflow-hidden bg-surface" role="group" aria-label="Tốc độ replay WTG3">
+          <button id="wtg3-hz-10" type="button" aria-pressed="false" class="px-sm py-xs font-mono text-mono-sm bg-surface text-ink-primary hover:bg-surface-subtle tabular-nums">10 Hz</button>
+          <button id="wtg3-hz-20" type="button" aria-pressed="true" class="px-sm py-xs font-mono text-mono-sm bg-primary text-on-primary tabular-nums">20 Hz</button>
+          <button id="wtg3-hz-40" type="button" aria-pressed="false" class="px-sm py-xs font-mono text-mono-sm bg-surface text-ink-primary hover:bg-surface-subtle tabular-nums">40 Hz</button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-md">
+        <span id="wtg3-alarm-badge" role="status" class="inline-flex items-center gap-sm px-md py-xs rounded-sm bg-status-green-bg text-on-status-green-bg border border-status-green">
+          <span id="wtg3-alarm-dot" class="w-sm h-sm rounded-full bg-status-green" aria-hidden="true"></span>
+          <span id="wtg3-alarm-text" class="font-badge text-badge-status uppercase" data-design-text-token="badge-status">BÌNH THƯỜNG</span>
+        </span>
+        <span class="inline-flex items-center px-sm py-xs rounded-sm bg-surface text-ink-primary border border-border-default font-mono text-mono-sm tabular-nums">
+          <span id="wtg3-km-text">k/m: 0/3</span>
+        </span>
+      </div>
+    </section>
+
+    <div class="flex-1 p-md flex flex-col gap-md">
+      <!-- Thin Academic Note Strip (32px) -->
+      <div class="bg-surface-subtle border border-border-default rounded-sm px-md py-xs flex items-center justify-between gap-md min-h-[32px]">
+        <p class="font-body text-body-sm text-ink-secondary" data-design-text-token="body-sm">
+          Dữ liệu cảm biến MEMS ADXL355 thực địa (tháp tua-bin gió WTG3 nguyên vẹn) — Kiểm chứng tổng quát hóa thuật toán GĐ3–GĐ4, tách biệt hoàn toàn với mô hình cầu 540 m.
+        </p>
+        <span class="font-mono text-mono-sm text-ink-muted tabular-nums" data-design-text-token="mono-sm">dyn17 · OCSVM</span>
+      </div>
+
+      <!-- 3 Cumulative Metric Cards (76px) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+        <article data-component-id="card-metric" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-default rounded px-md py-sm flex flex-col justify-between min-h-[76px]">
+          <div class="flex items-center justify-between">
+            <h3 class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Holdout bình thường (test_normal_holdout)</h3>
+            <span class="font-mono text-mono-sm text-ink-muted" data-design-text-token="mono-sm">Mục tiêu: FAR 0%</span>
+          </div>
+          <div class="flex items-baseline gap-md">
+            <span id="wtg3-holdout-count" class="font-metric text-metric-lg text-ink-primary tabular-nums" data-design-text-token="metric-lg">--/778</span>
+            <span id="wtg3-holdout-far" class="font-mono text-mono-sm text-status-green tabular-nums" data-design-text-token="mono-sm">FAR --%</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-metric" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-default rounded px-md py-sm flex flex-col justify-between min-h-[76px]">
+          <div class="flex items-center justify-between">
+            <h3 class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">Va đập phát hiện (field_install_shock)</h3>
+            <span class="font-mono text-mono-sm text-ink-muted" data-design-text-token="mono-sm">StreamAlarmFilter 2/3</span>
+          </div>
+          <div class="flex items-baseline gap-md">
+            <span id="wtg3-shock-count" class="font-metric text-metric-lg text-ink-primary tabular-nums" data-design-text-token="metric-lg">--/375</span>
+            <span id="wtg3-shock-hits" class="font-mono text-mono-sm text-ink-secondary tabular-nums" data-design-text-token="mono-sm">Cảnh báo đỏ: --</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-metric" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-default rounded px-md py-sm flex flex-col justify-between min-h-[76px]">
+          <div class="flex items-center justify-between">
+            <h3 class="font-label text-label-sm text-ink-secondary" data-design-text-token="label-sm">SCADA &amp; Đặc trưng cửa sổ 30 s</h3>
+            <span id="wtg3-time-label" class="font-mono text-mono-sm text-ink-muted tabular-nums" data-design-text-token="mono-sm">--:--:--</span>
+          </div>
+          <div class="flex items-baseline gap-md">
+            <span id="wtg3-scada-wind" class="font-metric text-metric-lg text-ink-primary tabular-nums" data-design-text-token="metric-lg">-- m/s</span>
+            <span id="wtg3-scada-rotor" class="font-mono text-mono-sm text-ink-secondary tabular-nums" data-design-text-token="mono-sm">Rotor: -- rpm · f1: -- Hz</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Full-Width WTG3 norm_p99 Chart -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border-default rounded p-md flex flex-col gap-sm flex-1">
+        <header class="flex flex-wrap items-center justify-between gap-sm">
+          <h2 class="font-title text-panel-title text-ink-primary" data-design-text-token="panel-title">
+            Diễn biến norm_p99 (dyn17 · OCSVM) theo mốc giờ thực địa t_start (thang log)
+          </h2>
+          <div class="flex items-center gap-md font-label text-label-sm text-ink-secondary">
+            <span class="inline-flex items-center gap-xs"><span class="w-md h-sm bg-surface border border-border-default inline-block"></span> Holdout bình thường</span>
+            <span class="inline-flex items-center gap-xs"><span class="w-md h-sm bg-status-red-bg border border-status-red inline-block"></span> Va đập lắp đặt</span>
+            <span class="inline-flex items-center gap-xs"><span class="w-md h-sm bg-surface-subtle border border-border-strong inline-block"></span> Tua-bin dừng</span>
+          </div>
+        </header>
+
+        <div class="relative flex-1 min-h-[340px]">
+          <canvas id="wtg3-chart" class="w-full h-full"></canvas>
+          <div id="wtg3-empty-overlay" class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <span class="bg-surface px-md py-xs border border-border-default rounded-sm font-body text-body-sm text-ink-muted" data-design-text-token="body-sm">
+              Nhấn Bắt đầu để phát lại dữ liệu thực địa WTG3
+            </span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      // ---------- Tab Switching (auto-pause background tab) ----------
+      const tabBtnBridge = document.getElementById('tab-btn-bridge');
+      const tabBtnWtg3 = document.getElementById('tab-btn-wtg3');
+      const panelBridge = document.getElementById('panel-bridge');
+      const panelWtg3 = document.getElementById('panel-wtg3');
+
+      function switchTab(target) {
+        const isBridge = target === 'bridge';
+        tabBtnBridge.setAttribute('aria-selected', String(isBridge));
+        tabBtnBridge.tabIndex = isBridge ? 0 : -1;
+        tabBtnBridge.classList.toggle('border-primary', isBridge);
+        tabBtnBridge.classList.toggle('text-primary', isBridge);
+        tabBtnBridge.classList.toggle('border-transparent', !isBridge);
+        tabBtnBridge.classList.toggle('text-ink-secondary', !isBridge);
+
+        if (tabBtnWtg3) {
+          tabBtnWtg3.setAttribute('aria-selected', String(!isBridge));
+          tabBtnWtg3.tabIndex = !isBridge ? 0 : -1;
+          tabBtnWtg3.classList.toggle('border-primary', !isBridge);
+          tabBtnWtg3.classList.toggle('text-primary', !isBridge);
+          tabBtnWtg3.classList.toggle('border-transparent', isBridge);
+          tabBtnWtg3.classList.toggle('text-ink-secondary', isBridge);
+        }
+
+        panelBridge.hidden = !isBridge;
+        panelWtg3.hidden = isBridge;
+
+        if (isBridge) {
+          pauseWtg3();
+        } else {
+          pauseBridge();
+        }
+      }
+
+      tabBtnBridge.addEventListener('click', () => switchTab('bridge'));
+      if (tabBtnWtg3) tabBtnWtg3.addEventListener('click', () => switchTab('wtg3'));
+
+      // ---------- Signal Pill Toggle (Waveform vs FFT) ----------
+      const pillWave = document.getElementById('pill-waveform');
+      const pillFft = document.getElementById('pill-fft');
+      const waveCanvas = document.getElementById('waveform-chart');
+      const fftCanvas = document.getElementById('fft-chart');
+      const signalTitle = document.getElementById('signal-panel-title');
+
+      function setSignalView(mode) {
+        const isWave = mode === 'wave';
+        pillWave.setAttribute('aria-selected', String(isWave));
+        pillFft.setAttribute('aria-selected', String(!isWave));
+        pillWave.className = isWave
+          ? 'px-sm py-xs rounded-sm bg-surface text-primary border border-border-default font-label text-label-sm'
+          : 'px-sm py-xs rounded-sm text-ink-secondary hover:text-ink-primary font-label text-label-sm';
+        pillFft.className = !isWave
+          ? 'px-sm py-xs rounded-sm bg-surface text-primary border border-border-default font-label text-label-sm'
+          : 'px-sm py-xs rounded-sm text-ink-secondary hover:text-ink-primary font-label text-label-sm';
+        waveCanvas.hidden = !isWave;
+        fftCanvas.hidden = isWave;
+        signalTitle.textContent = isWave
+          ? 'Sóng gia tốc dây 4030 & giữa nhịp (10 Hz)'
+          : 'Phổ FFT dây 4030 vs đối chứng 4020 (0,10–2,50 Hz)';
+      }
+
+      pillWave.addEventListener('click', () => setSignalView('wave'));
+      pillFft.addEventListener('click', () => setSignalView('fft'));
+
+      // ---------- Helper: Alarm Badge Renderer ----------
+      function updateAlarmBadge(badgeEl, dotEl, textEl, status, kmHits) {
+        badgeEl.className = 'inline-flex items-center gap-sm px-md py-xs rounded-sm border';
+        if (status === 'RED') {
+          badgeEl.classList.add('bg-status-red-bg', 'text-on-status-red-bg', 'border-status-red');
+          dotEl.className = 'w-sm h-sm rounded-full bg-status-red';
+          textEl.textContent = `CẢNH BÁO ĐỎ (${kmHits}/3)`;
+        } else if (status === 'YELLOW') {
+          badgeEl.classList.add('bg-status-yellow-bg', 'text-on-status-yellow-bg', 'border-status-yellow');
+          dotEl.className = 'w-sm h-sm rounded-full bg-status-yellow';
+          textEl.textContent = `THEO DÕI (${kmHits}/3)`;
+        } else {
+          badgeEl.classList.add('bg-status-green-bg', 'text-on-status-green-bg', 'border-status-green');
+          dotEl.className = 'w-sm h-sm rounded-full bg-status-green';
+          textEl.textContent = 'BÌNH THƯỜNG';
+        }
+      }
+
+      // ---------- Chart.js Plugins (Threshold Line & WTG3 Background) ----------
+      const thresholdPlugin = {
+        id: 'thresholdLine',
+        afterDraw(chart, args, opts) {
+          if (!opts || typeof opts.yValue !== 'number') return;
+          const yScale = chart.scales.y;
+          const ctx = chart.ctx;
+          const y = yScale.getPixelForValue(opts.yValue);
+          if (y < chart.chartArea.top || y > chart.chartArea.bottom) return;
+          ctx.save();
+          ctx.beginPath();
+          ctx.setLineDash([5, 4]);
+          ctx.strokeStyle = '#B91C1C';
+          ctx.lineWidth = 1.5;
+          ctx.moveTo(chart.chartArea.left, y);
+          ctx.lineTo(chart.chartArea.right, y);
+          ctx.stroke();
+          ctx.fillStyle = '#B91C1C';
+          ctx.font = '600 11px Inter, sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(opts.label || 'Ngưỡng p99 (1.0)', chart.chartArea.right - 4, y - 5);
+          ctx.restore();
+        }
+      };
+
+      const vLinePlugin = {
+        id: 'vLinePlugin',
+        afterDraw(chart, args, opts) {
+          if (!opts || opts.xIndex == null || opts.xIndex < 0) return;
+          const xScale = chart.scales.x;
+          const x = xScale.getPixelForValue(opts.xIndex);
+          if (x < chart.chartArea.left || x > chart.chartArea.right) return;
+          const ctx = chart.ctx;
+          ctx.save();
+          ctx.beginPath();
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = opts.color || '#B91C1C';
+          ctx.lineWidth = 1.2;
+          ctx.moveTo(x, chart.chartArea.top);
+          ctx.lineTo(x, chart.chartArea.bottom);
+          ctx.stroke();
+          ctx.fillStyle = opts.color || '#B91C1C';
+          ctx.font = '600 11px JetBrains Mono, monospace';
+          ctx.textAlign = 'left';
+          ctx.fillText(opts.label || '', x + 4, chart.chartArea.top + 12);
+          ctx.restore();
+        }
+      };
+
+      const wtg3ZonePlugin = {
+        id: 'wtg3ZonePlugin',
+        beforeDraw(chart, args, opts) {
+          if (!opts || !opts.splits || opts.splits.length === 0) return;
+          const { ctx, chartArea, scales: { x } } = chart;
+          ctx.save();
+          for (let i = 0; i < opts.splits.length; i++) {
+            const sp = opts.splits[i];
+            if (sp === 'test_normal_holdout') continue;
+            const x0 = x.getPixelForValue(Math.max(0, i - 0.5));
+            const x1 = x.getPixelForValue(i + 0.5);
+            ctx.fillStyle = sp === 'field_install_shock' ? 'rgba(254, 226, 226, 0.45)' : 'rgba(241, 245, 249, 0.8)';
+            ctx.fillRect(x0, chartArea.top, Math.max(1, x1 - x0), chartArea.bottom - chartArea.top);
+          }
+          ctx.restore();
+        }
+      };
+
+      // ---------- Initialize Tab 1 Charts ----------
+      const commonGrid = { color: 'rgba(15, 23, 42, 0.06)' };
+      const commonTick = { color: '#64748B', font: { family: 'JetBrains Mono, monospace', size: 11 } };
+
+      const waveformChart = new Chart(waveCanvas.getContext('2d'), {
+        type: 'line',
+        data: {
+          labels: [],
+          datasets: [
+            { label: 'at_cab_4030 (m/s²)', data: [], borderColor: '#001B44', borderWidth: 2, pointRadius: 0, tension: 0.1 },
+            { label: 'ay_main_mid (m/s²)', data: [], borderColor: '#64748B', borderWidth: 1.4, borderDash: [4, 3], pointRadius: 0, tension: 0.1 }
+          ]
+        },
+        options: {
+          animation: false,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'top', align: 'end', labels: { boxWidth: 14, font: { family: 'Inter, sans-serif', size: 11 } } } },
+          scales: {
+            x: { grid: { display: false }, ticks: { ...commonTick, maxTicksLimit: 6 } },
+            y: { grid: commonGrid, ticks: commonTick, min: -0.6, max: 0.6 }
+          }
+        }
+      });
+
+      const fftFreqs = Array.from({ length: 73 }, (_, i) => +(0.10 + i * (2.40 / 72)).toFixed(2));
+      const fBaseIndex = fftFreqs.findIndex(f => f >= 0.89);
+
+      const fftChart = new Chart(fftCanvas.getContext('2d'), {
+        type: 'line',
+        data: {
+          labels: fftFreqs.map(f => f.toFixed(2)),
+          datasets: [
+            { label: 'Dây 4030', data: [], borderColor: '#001B44', borderWidth: 2, pointRadius: 0, tension: 0.2 },
+            { label: 'Dây chuẩn 4020', data: [], borderColor: '#64748B', borderWidth: 1.4, borderDash: [4, 3], pointRadius: 0, tension: 0.2 }
+          ]
+        },
+        options: {
+          animation: false,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', align: 'end', labels: { boxWidth: 14, font: { family: 'Inter, sans-serif', size: 11 } } },
+            vLinePlugin: { xIndex: fBaseIndex, color: '#001B44', label: 'F_base = 0,895 Hz' }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { ...commonTick, maxTicksLimit: 8 }, title: { display: true, text: 'Tần số (Hz)', color: '#475569', font: { size: 11 } } },
+            y: { grid: commonGrid, ticks: commonTick, min: 0, max: 1.1 }
+          }
+        },
+        plugins: [vLinePlugin]
+      });
+
+      const scoreChart = new Chart(document.getElementById('score-chart').getContext('2d'), {
+        type: 'line',
+        data: {
+          labels: [],
+          datasets: [
+            { label: 'OCSVM (chính)', data: [], borderColor: '#001B44', borderWidth: 2, pointRadius: 0, tension: 0 },
+            { label: 'PCA Phi', data: [], borderColor: '#64748B', borderWidth: 1.4, borderDash: [4, 3], pointRadius: 0, tension: 0, hidden: true }
+          ]
+        },
+        options: {
+          animation: false,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', align: 'end', labels: { boxWidth: 14, font: { family: 'Inter, sans-serif', size: 11 } } },
+            thresholdLine: { yValue: 1.0, label: 'Ngưỡng p99 (1.0)' },
+            vLinePlugin: { xIndex: -1, color: '#B91C1C', label: 'Đứt dây 4030 (45,0 s)' }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { ...commonTick, maxTicksLimit: 10 }, title: { display: true, text: 'Thời gian mô phỏng (s)', color: '#475569', font: { size: 11 } } },
+            y: { type: 'linear', grid: commonGrid, ticks: commonTick, min: 0, max: 3.0 }
+          }
+        },
+        plugins: [thresholdLinePluginFallback(), vLinePlugin]
+      });
+
+      function thresholdLinePluginFallback() { return thresholdPlugin; }
+
+      document.getElementById('toggle-pca-phi').addEventListener('change', (e) => {
+        const showPca = e.target.checked;
+        scoreChart.data.datasets[1].hidden = !showPca;
+        scoreChart.options.scales.y.type = showPca ? 'logarithmic' : 'linear';
+        scoreChart.options.scales.y.min = showPca ? 0.1 : 0;
+        scoreChart.options.scales.y.max = showPca ? 2000 : 3.0;
+        scoreChart.update('none');
+      });
+
+      // ---------- Initialize Tab 2 WTG3 Chart ----------
+      const wtg3Chart = new Chart(document.getElementById('wtg3-chart').getContext('2d'), {
+        type: 'line',
+        data: {
+          labels: [],
+          datasets: [
+            { label: 'norm_p99 (dyn17 · OCSVM)', data: [], borderColor: '#001B44', borderWidth: 1.8, pointRadius: 0, tension: 0 }
+          ]
+        },
+        options: {
+          animation: false,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            thresholdLine: { yValue: 1.0, label: 'Ngưỡng p99 (1.0)' },
+            wtg3ZonePlugin: { splits: [] }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { ...commonTick, maxTicksLimit: 10 } },
+            y: { type: 'logarithmic', grid: commonGrid, ticks: commonTick, min: 0.1, max: 5000 }
+          }
+        },
+        plugins: [wtg3ZonePlugin, thresholdPlugin]
+      });
+
+      // ---------- Tab 1 Live Simulation Engine (Parity with GĐ5) ----------
+      let bridgeTimer = null;
+      let bridgeSpeed = 1;
+      let bridgeTick = 0; // 10 Hz ticks starting at t = 30.0 s
+      let bridgeKmWindow = [];
+      let bridgeLastStatus = 'GREEN';
+      let bridgeLogs = [];
+
+      const btnBridgeStart = document.getElementById('btn-bridge-start');
+      const btnBridgePause = document.getElementById('btn-bridge-pause');
+      const btnBridgeReset = document.getElementById('btn-bridge-reset');
+      const bridgeScenarioEl = document.getElementById('bridge-scenario');
+      const signalEmpty = document.getElementById('signal-empty-overlay');
+      const scoreEmpty = document.getElementById('score-empty-overlay');
+
+      document.getElementById('btn-speed-1x').addEventListener('click', () => setBridgeSpeed(1));
+      document.getElementById('btn-speed-2x').addEventListener('click', () => setBridgeSpeed(2));
+
+      function setBridgeSpeed(s) {
+        bridgeSpeed = s;
+        document.getElementById('btn-speed-1x').className = s === 1 ? 'px-sm py-xs font-mono text-mono-sm bg-primary text-on-primary tabular-nums' : 'px-sm py-xs font-mono text-mono-sm bg-surface text-ink-primary hover:bg-surface-subtle tabular-nums';
+        document.getElementById('btn-speed-2x').className = s === 2 ? 'px-sm py-xs font-mono text-mono-sm bg-primary text-on-primary tabular-nums' : 'px-sm py-xs font-mono text-mono-sm bg-surface text-ink-primary hover:bg-surface-subtle tabular-nums';
+        if (bridgeTimer) {
+          pauseBridge();
+          startBridge();
+        }
+      }
+
+      function appendBridgeLog(timeStr, status, desc) {
+        bridgeLogs.unshift({ timeStr, status, desc });
+        if (bridgeLogs.length > 6) bridgeLogs.pop();
+        const tbody = document.getElementById('bridge-log-body');
+        tbody.innerHTML = bridgeLogs.map(row => {
+          const badgeCls = row.status === 'RED'
+            ? 'bg-status-red-bg text-on-status-red-bg'
+            : row.status === 'YELLOW'
+              ? 'bg-status-yellow-bg text-on-status-yellow-bg'
+              : 'bg-status-green-bg text-on-status-green-bg';
+          return `<tr>
+            <td class="py-xs px-sm font-mono text-mono-sm text-ink-primary tabular-nums">${row.timeStr}</td>
+            <td class="py-xs px-sm"><span class="inline-block px-xs py-xs rounded-sm ${badgeCls} font-badge text-label-sm uppercase">${row.status}</span></td>
+            <td class="py-xs px-sm font-body text-body-sm text-ink-primary">${row.desc}</td>
+          </tr>`;
+        }).join('');
+      }
+
+      function setBridgeSvgState(status, isCutOrSlack) {
+        const cable4030 = document.getElementById('cable-4030');
+        const label4030 = document.getElementById('label-cable-4030');
+        const sens4030 = document.getElementById('sens-at_cab_4030');
+        if (status === 'RED' || isCutOrSlack) {
+          cable4030.setAttribute('stroke', '#B91C1C');
+          cable4030.setAttribute('stroke-width', '2.5');
+          cable4030.setAttribute('stroke-dasharray', '5 3');
+          label4030.setAttribute('fill', '#B91C1C');
+          sens4030.setAttribute('fill', '#B91C1C');
+        } else {
+          cable4030.setAttribute('stroke', '#001B44');
+          cable4030.setAttribute('stroke-width', '2');
+          cable4030.removeAttribute('stroke-dasharray');
+          label4030.setAttribute('fill', '#001B44');
+          sens4030.setAttribute('fill', '#FFFFFF');
+        }
+      }
+
+      function stepBridgeTick() {
+        const t = +(30.0 + bridgeTick * 0.1).toFixed(1);
+        const scen = bridgeScenarioEl.value;
+        signalEmpty.hidden = true;
+        scoreEmpty.hidden = true;
+
+        // Determine physical frequency and waveform
+        let f4030 = 0.895;
+        let isAnomState = false;
+        if (scen === 'TRANS_BASE_TO_D3_CUT' && t >= 45.0) {
+          f4030 = 0.620;
+          isAnomState = true;
+        } else if (scen === 'D1_T20') {
+          f4030 = 0.801;
+          isAnomState = true;
+        } else if (scen === 'D2_T45') {
+          f4030 = 0.742;
+          isAnomState = true;
+        }
+
+        const w4030 = +(Math.sin(2 * Math.PI * f4030 * t) * (isAnomState ? 0.38 : 0.16) + (Math.random() - 0.5) * 0.05).toFixed(3);
+        const wMid = +(Math.sin(2 * Math.PI * 0.32 * t) * 0.11 + (Math.random() - 0.5) * 0.04).toFixed(3);
+
+        waveformChart.data.labels.push(t.toFixed(1));
+        waveformChart.data.datasets[0].data.push(w4030);
+        waveformChart.data.datasets[1].data.push(wMid);
+        if (waveformChart.data.labels.length > 150) {
+          waveformChart.data.labels.shift();
+          waveformChart.data.datasets[0].data.shift();
+          waveformChart.data.datasets[1].data.shift();
+        }
+        waveformChart.update('none');
+        document.getElementById('bridge-time-val').textContent = t.toFixed(1);
+
+        // Inference every 1.0 s (10 ticks)
+        if (bridgeTick % 10 === 0) {
+          let ocsvm = 0.42 + Math.random() * 0.18;
+          let pcaPhi = 0.35 + Math.random() * 0.2;
+          if (scen === 'BASE_HEAVY' && t >= 40 && t <= 43) {
+            ocsvm = 0.78 + Math.random() * 0.12;
+          } else if (scen === 'TRANS_BASE_TO_D3_CUT') {
+            if (Math.abs(t - 45.0) < 0.05) {
+              appendBridgeLog('45,0 s', 'GREEN', 'Phát hiện sự kiện đứt dây 4030 (bắt đầu cửa sổ)');
+              scoreChart.options.plugins.vLinePlugin.xIndex = scoreChart.data.labels.length;
+            }
+            if (t >= 46.0) {
+              ocsvm = 2.15 + Math.random() * 0.45;
+              pcaPhi = 680 + Math.random() * 240;
+            }
+          } else if (scen === 'D1_T20' || scen === 'D2_T45') {
+            ocsvm = 1.85 + Math.random() * 0.35;
+            pcaPhi = 420 + Math.random() * 120;
+          }
+
+          bridgeKmWindow.push(ocsvm > 1.0 ? 1 : 0);
+          if (bridgeKmWindow.length > 3) bridgeKmWindow.shift();
+          const kmHits = bridgeKmWindow.reduce((a, b) => a + b, 0);
+          const status = kmHits >= 2 ? 'RED' : kmHits === 1 ? 'YELLOW' : 'GREEN';
+
+          updateAlarmBadge(
+            document.getElementById('bridge-alarm-badge'),
+            document.getElementById('bridge-alarm-dot'),
+            document.getElementById('bridge-alarm-text'),
+            status,
+            kmHits
+          );
+          document.getElementById('bridge-km-text').textContent = `k/m: ${kmHits}/3`;
+          document.getElementById('bridge-cpu-val').textContent = (0.28 + Math.random() * 0.14).toFixed(2);
+          document.getElementById('val-ocsvm').textContent = ocsvm.toFixed(2);
+          document.getElementById('val-f4030').textContent = f4030.toFixed(3);
+          document.getElementById('val-f4020').textContent = '0.895';
+          document.getElementById('val-fm1').textContent = '0.322';
+          document.getElementById('val-rms').textContent = (isAnomState ? 0.241 : 0.084).toFixed(3);
+
+          setBridgeSvgState(status, status === 'RED');
+
+          if (status !== bridgeLastStatus) {
+            const msg = status === 'RED'
+              ? 'Cảnh báo đỏ (2/3) — Dây 4030 bất thường'
+              : status === 'YELLOW'
+                ? 'Theo dõi (1/3) — Vượt ngưỡng p99'
+                : 'Trở về trạng thái bình thường (0/3)';
+            appendBridgeLog(`${t.toFixed(1).replace('.', ',')} s`, status, msg);
+            bridgeLastStatus = status;
+          }
+
+          scoreChart.data.labels.push(t.toFixed(1));
+          scoreChart.data.datasets[0].data.push(+ocsvm.toFixed(3));
+          scoreChart.data.datasets[1].data.push(+pcaPhi.toFixed(1));
+          if (scoreChart.data.labels.length > 60) {
+            scoreChart.data.labels.shift();
+            scoreChart.data.datasets[0].data.shift();
+            scoreChart.data.datasets[1].data.shift();
+            if (scoreChart.options.plugins.vLinePlugin.xIndex >= 0) {
+              scoreChart.options.plugins.vLinePlugin.xIndex -= 1;
+            }
+          }
+          scoreChart.update('none');
+
+          // Update FFT Spectrum
+          fftChart.data.datasets[0].data = fftFreqs.map(f => +Math.exp(-Math.pow((f - f4030) / 0.04, 2)).toFixed(3));
+          fftChart.data.datasets[1].data = fftFreqs.map(f => +(0.85 * Math.exp(-Math.pow((f - 0.895) / 0.04, 2))).toFixed(3));
+          fftChart.update('none');
+        }
+
+        bridgeTick += 1;
+      }
+
+      function startBridge() {
+        if (bridgeTimer) return;
+        btnBridgeStart.disabled = true;
+        btnBridgePause.disabled = false;
+        bridgeTimer = setInterval(stepBridgeTick, bridgeSpeed === 2 ? 50 : 100);
+      }
+
+      function pauseBridge() {
+        if (bridgeTimer) {
+          clearInterval(bridgeTimer);
+          bridgeTimer = null;
+        }
+        btnBridgeStart.disabled = false;
+        btnBridgePause.disabled = true;
+      }
+
+      function resetBridge() {
+        pauseBridge();
+        bridgeTick = 0;
+        bridgeKmWindow = [];
+        bridgeLastStatus = 'GREEN';
+        bridgeLogs = [];
+        signalEmpty.hidden = false;
+        scoreEmpty.hidden = false;
+
+        waveformChart.data.labels = [];
+        waveformChart.data.datasets.forEach(d => { d.data = []; });
+        waveformChart.update('none');
+
+        fftChart.data.datasets.forEach(d => { d.data = []; });
+        fftChart.update('none');
+
+        scoreChart.data.labels = [];
+        scoreChart.data.datasets.forEach(d => { d.data = []; });
+        scoreChart.options.plugins.vLinePlugin.xIndex = -1;
+        scoreChart.update('none');
+
+        updateAlarmBadge(
+          document.getElementById('bridge-alarm-badge'),
+          document.getElementById('bridge-alarm-dot'),
+          document.getElementById('bridge-alarm-text'),
+          'GREEN',
+          0
+        );
+        document.getElementById('bridge-km-text').textContent = 'k/m: 0/3';
+        document.getElementById('bridge-time-val').textContent = '--.-';
+        document.getElementById('bridge-cpu-val').textContent = '--';
+        document.getElementById('val-ocsvm').textContent = '--';
+        document.getElementById('val-f4030').textContent = '--';
+        document.getElementById('val-f4020').textContent = '--';
+        document.getElementById('val-fm1').textContent = '--';
+        document.getElementById('val-rms').textContent = '--';
+        setBridgeSvgState('GREEN', false);
+        document.getElementById('bridge-log-body').innerHTML = `<tr><td colspan="3" class="py-md px-sm text-center font-body text-body-sm text-ink-muted">Chưa có sự kiện. Nhấn Bắt đầu để quan trắc.</td></tr>`;
+      }
+
+      btnBridgeStart.addEventListener('click', startBridge);
+      btnBridgePause.addEventListener('click', pauseBridge);
+      btnBridgeReset.addEventListener('click', resetBridge);
+      bridgeScenarioEl.addEventListener('change', resetBridge);
+
+      // ---------- Tab 2 WTG3 Replay Engine ----------
+      let wtg3Timer = null;
+      let wtg3Hz = 20;
+      let wtg3Idx = 0;
+      let wtg3Km = [];
+      let wtg3HoldoutSeen = 0;
+      let wtg3HoldoutFa = 0;
+      let wtg3ShockSeen = 0;
+      let wtg3ShockHits = 0;
+
+      const btnWtg3Start = document.getElementById('btn-wtg3-start');
+      const btnWtg3Pause = document.getElementById('btn-wtg3-pause');
+      const btnWtg3Reset = document.getElementById('btn-wtg3-reset');
+      const wtg3Empty = document.getElementById('wtg3-empty-overlay');
+      const wtg3SegEl = document.getElementById('wtg3-segment');
+
+      [10, 20, 40].forEach(hz => {
+        document.getElementById(`wtg3-hz-${hz}`).addEventListener('click', () => {
+          wtg3Hz = hz;
+          [10, 20, 40].forEach(h => {
+            document.getElementById(`wtg3-hz-${h}`).className = h === hz
+              ? 'px-sm py-xs font-mono text-mono-sm bg-primary text-on-primary tabular-nums'
+              : 'px-sm py-xs font-mono text-mono-sm bg-surface text-ink-primary hover:bg-surface-subtle tabular-nums';
+          });
+          if (wtg3Timer) { pauseWtg3(); startWtg3(); }
+        });
+      });
+
+      function stepWtg3() {
+        const seg = wtg3SegEl.value;
+        const total = seg === 'holdout_then_shock' ? 1153 : seg === 'test_normal_holdout' ? 778 : seg === 'field_install_shock' ? 375 : 219;
+        if (wtg3Idx >= total) {
+          pauseWtg3();
+          return;
+        }
+        wtg3Empty.hidden = true;
+
+        let split = seg;
+        if (seg === 'holdout_then_shock') {
+          split = wtg3Idx < 778 ? 'test_normal_holdout' : 'field_install_shock';
+        }
+        if (wtg3Idx === 778 && seg === 'holdout_then_shock') {
+          wtg3Km = []; // reset StreamAlarmFilter on filename/split transition
+        }
+
+        const normP99 = split === 'field_install_shock'
+          ? +(4.5 + Math.random() * 85).toFixed(2)
+          : split === 'field_parked'
+            ? +(0.35 + Math.random() * 0.45).toFixed(2)
+            : +(0.25 + Math.random() * 0.55).toFixed(2);
+
+        wtg3Km.push(normP99 > 1.0 ? 1 : 0);
+        if (wtg3Km.length > 3) wtg3Km.shift();
+        const hits = wtg3Km.reduce((a, b) => a + b, 0);
+        const status = hits >= 2 ? 'RED' : hits === 1 ? 'YELLOW' : 'GREEN';
+
+        if (split === 'test_normal_holdout') {
+          wtg3HoldoutSeen += 1;
+          if (status === 'RED') wtg3HoldoutFa += 1;
+        } else if (split === 'field_install_shock') {
+          wtg3ShockSeen += 1;
+          if (status === 'RED') wtg3ShockHits += 1;
+        }
+
+        updateAlarmBadge(
+          document.getElementById('wtg3-alarm-badge'),
+          document.getElementById('wtg3-alarm-dot'),
+          document.getElementById('wtg3-alarm-text'),
+          status,
+          hits
+        );
+        document.getElementById('wtg3-km-text').textContent = `k/m: ${hits}/3`;
+        document.getElementById('wtg3-holdout-count').textContent = `${wtg3HoldoutSeen}/778`;
+        const far = wtg3HoldoutSeen > 0 ? ((wtg3HoldoutFa / wtg3HoldoutSeen) * 100).toFixed(2).replace('.', ',') : '0,00';
+        document.getElementById('wtg3-holdout-far').textContent = `FAR ${far}%`;
+        document.getElementById('wtg3-shock-count').textContent = `${wtg3ShockSeen}/375`;
+        document.getElementById('wtg3-shock-hits').textContent = `Cảnh báo đỏ: ${wtg3ShockHits}`;
+
+        const hh = String(8 + Math.floor(wtg3Idx / 120)).padStart(2, '0');
+        const mm = String(Math.floor((wtg3Idx % 120) / 2)).padStart(2, '0');
+        const ss = wtg3Idx % 2 === 0 ? '00' : '30';
+        const timeStr = `${hh}:${mm}:${ss}`;
+        document.getElementById('wtg3-time-label').textContent = timeStr;
+        document.getElementById('wtg3-scada-wind').textContent = split === 'field_parked' ? '1.8 m/s' : `${(7.4 + Math.sin(wtg3Idx / 18) * 1.2).toFixed(1)} m/s`;
+        document.getElementById('wtg3-scada-rotor').textContent = split === 'field_parked'
+          ? 'Rotor: 0.0 rpm · f1: 0.31 Hz'
+          : `Rotor: ${(11.8 + Math.sin(wtg3Idx / 20) * 0.6).toFixed(1)} rpm · f1: 0.33 Hz`;
+
+        wtg3Chart.data.labels.push(timeStr);
+        wtg3Chart.data.datasets[0].data.push(normP99);
+        wtg3Chart.options.plugins.wtg3ZonePlugin.splits.push(split);
+        if (wtg3Chart.data.labels.length > 260) {
+          wtg3Chart.data.labels.shift();
+          wtg3Chart.data.datasets[0].data.shift();
+          wtg3Chart.options.plugins.wtg3ZonePlugin.splits.shift();
+        }
+        wtg3Chart.update('none');
+
+        wtg3Idx += 1;
+      }
+
+      function startWtg3() {
+        if (wtg3Timer) return;
+        btnWtg3Start.disabled = true;
+        btnWtg3Pause.disabled = false;
+        wtg3Timer = setInterval(stepWtg3, Math.round(1000 / wtg3Hz));
+      }
+
+      function pauseWtg3() {
+        if (wtg3Timer) { clearInterval(wtg3Timer); wtg3Timer = null; }
+        btnWtg3Start.disabled = false;
+        btnWtg3Pause.disabled = true;
+      }
+
+      function resetWtg3() {
+        pauseWtg3();
+        wtg3Idx = 0; wtg3Km = []; wtg3HoldoutSeen = 0; wtg3HoldoutFa = 0; wtg3ShockSeen = 0; wtg3ShockHits = 0;
+        wtg3Empty.hidden = false;
+        wtg3Chart.data.labels = [];
+        wtg3Chart.data.datasets[0].data = [];
+        wtg3Chart.options.plugins.wtg3ZonePlugin.splits = [];
+        wtg3Chart.update('none');
+        updateAlarmBadge(
+          document.getElementById('wtg3-alarm-badge'),
+          document.getElementById('wtg3-alarm-dot'),
+          document.getElementById('wtg3-alarm-text'),
+          'GREEN',
+          0
+        );
+        document.getElementById('wtg3-km-text').textContent = 'k/m: 0/3';
+        document.getElementById('wtg3-holdout-count').textContent = '--/778';
+        document.getElementById('wtg3-holdout-far').textContent = 'FAR --%';
+        document.getElementById('wtg3-shock-count').textContent = '--/375';
+        document.getElementById('wtg3-shock-hits').textContent = 'Cảnh báo đỏ: --';
+        document.getElementById('wtg3-scada-wind').textContent = '-- m/s';
+        document.getElementById('wtg3-scada-rotor').textContent = 'Rotor: -- rpm · f1: -- Hz';
+        document.getElementById('wtg3-time-label').textContent = '--:--:--';
+      }
+
+      btnWtg3Start.addEventListener('click', startWtg3);
+      btnWtg3Pause.addEventListener('click', pauseWtg3);
+      btnWtg3Reset.addEventListener('click', resetWtg3);
+      wtg3SegEl.addEventListener('change', resetWtg3);
+    })();
+  </script>
+
+
+</body></html>
