@@ -1,9 +1,7 @@
 # ĐỀ TÀI NGHIÊN CỨU KHOA HỌC
-
 # ĐÁNH GIÁ SỨC KHỎE CÔNG TRÌNH CẦU DÂY VĂNG (SHM)
 
 ## BÁO CÁO GIAI ĐOẠN 6
-
 ### ĐÓNG GÓI LUỒNG DEMO GIÁM SÁT IoT TRỰC TUYẾN VÀ KIỂM THỬ ĐỒNG NHẤT (PARITY)
 
 * **Công trình giám sát trực tuyến (Nhánh 1):** Cầu dây văng 2 tháp, 3 nhịp $120 + 300 + 120 = 540\text{ m}$, 10 kênh gia tốc $f_s = 100\text{ Hz}$, sử dụng nguyên trạng cấu hình chốt Giai đoạn 5 (`traffic_invariant_no_redundant`, $d = 29$, `StandardScaler`, ngưỡng `p99`, mô hình chính `One-Class SVM`, mô hình giải thích song hành `PCA` $\Phi, Q$, bộ lọc bền vững `StreamAlarmFilter(2, 3)`).
@@ -33,6 +31,8 @@ Sau khi hoàn tất kiểm chứng định lượng trên cả hai nhánh độc
 
 Luồng xử lý của Nhánh 1 mô phỏng trọn vẹn vòng đời một bản tin cảm biến SHM: tệp chuỗi gia tốc 10 kênh ($f_s = 100\text{ Hz}$, độ dài $90\text{ s}$) được nạp kèm đoạn *pre-roll* $30\text{ s}$ đầu tiên vào bộ đệm vòng `RingBuffer(3000, 10)`, sau đó phát liên tục theo từng gói $10$ mẫu ($0{,}1\text{ s} \Leftrightarrow 10\text{ Hz}$) kèm ảnh chụp vị trí xe tải và cường độ gió. Cứ mỗi $100$ mẫu ($1{,}0\text{ s} \Leftrightarrow 1\text{ Hz}$), lõi `BridgeEngine` lấy toàn bộ cửa sổ $3\,000$ mẫu gần nhất, chạy tiền xử lý khử trôi + lọc thông dải Butterworth, trích xuất 60 đặc trưng, tính phổ FFT rút gọn ($0{,}10\text{–}2{,}50\text{ Hz}$, cửa sổ Hanning, `nfft = 4096`) và suy luận song song 3 mô hình (`ocsvm`, `pca_phi`, `pca_q`) trước khi qua bộ lọc `StreamAlarmFilter(2, 3)` để cập nhật đèn cảnh báo lên WebSocket `/ws/bridge`.
 
+![Hình 1. Kiến trúc tổng thể hệ thống giám sát SHM trực tuyến Giai đoạn 6](images_gd6/fig01_architecture_iot_gd6.png)
+
 *Hình 1. Kiến trúc 4 tầng của hệ thống Demo IoT trực tuyến (`06_Demo_IoT_Online/`), kết nối luồng cảm biến ảo 100 Hz (Nhánh 1) và phát lại MEMS thực địa `WTG3` (Nhánh 2) tới giao diện 2 tab qua WebSocket.*
 
 ### 2.2. Tổ chức mã nguồn và giao diện API
@@ -42,7 +42,7 @@ Bảng 1 tổng hợp vai trò của từng module trong thư mục `06_Demo_IoT
 **Bảng 1. Cấu trúc mã nguồn và giao diện truyền thông của `06_Demo_IoT_Online/`**
 
 | Thành phần | Tệp mã nguồn | Chức năng chính & Thông số kỹ thuật |
-| --- | --- | --- |
+|---|---|---|
 | Cấu hình trung tâm | `backend/config.py` | Khai báo 10 kênh cảm biến, $F_{\text{base}}$, đường dẫn artifact chốt GĐ5 (`d=29`, `p99`), 4 kịch bản cầu và 4 phân đoạn `WTG3`. |
 | Tái dựng tải trọng | `backend/excitation_replay.py` | Tái dựng quỹ đạo xe tải ($0\text{–}540\text{ m}$) và lực gió từ `seed` gốc FEM GĐ2, phục vụ hiển thị đồng bộ trên sơ đồ cầu. |
 | Cảm biến IoT ảo | `backend/bridge_streamer.py` | Đọc CSV 10 kênh từ GĐ2, đóng gói *pre-roll* 30 s và gói sóng cuộn 10 Hz (`BATCH_SAMPLES = 10`). |
@@ -67,9 +67,15 @@ Giao diện được xây dựng bằng HTML5/CSS/JS thuần kết hợp SVG và
   * Cho phép chọn phân đoạn (`holdout_then_shock`, `test_normal_holdout`, `field_install_shock`, `field_parked`), tốc độ phát lại (`10`, `20`, `40 Hz`), bộ đặc trưng (`dyn17` hoặc `tilt18`) và mô hình AI.
   * Hiển thị đồ thị `norm_p99` theo thang logarit đối chiếu ngưỡng $\tau = 1{,}00$ cùng các bộ đếm trực tiếp số cửa sổ bình thường đã quét, tỷ lệ báo động giả (`FAR`) và tỷ lệ phát hiện sự cố (`Recall`).
 
+![Hình 2. Giao diện Frontend Tab 1 — Kịch bản BASE_HEAVY (đèn Xanh, 6 xe tải nặng)](images_gd6/ui_01_tab1_base_heavy.png)
+
 *Hình 2. Ảnh chụp giao diện Web Dashboard Tab 1 (`06_Demo_IoT_Online/frontend/`) khi chạy `BASE_HEAVY` tại $t = 52{,}0\text{ s}$: xe tải di chuyển trên sơ đồ SVG 540 m, sóng gia tốc 10 Hz rung mạnh nhưng `OCSVM = -0,58` nằm dưới ngưỡng `p99 (1,0)` và đèn giữ Xanh (`BÌNH THƯỜNG`, `CPU: 8,3 ms`).*
 
+![Hình 3. Giao diện Frontend Tab 1 — Kịch bản TRANS_BASE_TO_D3_CUT (đứt dây 4030, đèn Đỏ)](images_gd6/ui_02_tab1_trans_cut_red.png)
+
 *Hình 3. Ảnh chụp giao diện Web Dashboard Tab 1 khi chạy `TRANS_BASE_TO_D3_CUT` tại $t = 54{,}0\text{ s}$: dây `4030` trên tháp 2 chuyển nét đứt đỏ, xung đứt dây thể hiện rõ trên sóng gia tốc, `OCSVM = 1,51` vượt ngưỡng, đèn chốt Đỏ (`3/3`) kèm `Độ trễ: 2,0 s` và nhật ký sự kiện đầy đủ.*
+
+![Hình 4. Giao diện Frontend Tab 2 — Phát lại dữ liệu MEMS thực địa WTG3](images_gd6/ui_03_tab2_wtg3_replay.png)
 
 *Hình 4. Ảnh chụp giao diện Web Dashboard Tab 2 (`MEMS thực địa WTG3 Replay`) sau khi quét trọn bộ 1.153 cửa sổ `holdout_then_shock`: 3 thẻ KPI xác nhận `778/778` cửa sổ bình thường đạt `FAR = 0,00%`, `370/375` cửa sổ va đập bật Đỏ (`98,67%`) và biểu đồ log `norm_p99` tách biệt hai vùng rõ rệt.*
 
@@ -80,7 +86,6 @@ Giao diện được xây dựng bằng HTML5/CSS/JS thuần kết hợp SVG và
 ### 4.1. Xác minh tự động 5 bài kiểm thử Parity (`tests/test_parity_gd5.py`)
 
 Chạy trực tiếp bộ kiểm thử `python -m pytest 06_Demo_IoT_Online/tests/test_parity_gd5.py -v` trên môi trường Python 3.11 (`scikit-learn 1.7.0`, `PyTorch CPU`), toàn bộ **5/5 bài kiểm thử đều vượt qua (`PASSED`) trong 3,58 giây**:
-
 1. `test_excitation_replay_matches_metadata`: Khớp 100% số xe và giới hạn tải trọng với `metadata.csv` GĐ2 trên cả 4 kịch bản.
 2. `test_parity_transition_cut_latency`: Khớp chính xác đến sai số $< 10^{-6}\text{ s}$ với `transition_latency.csv` GĐ5 (`t = 45,0 s` `GREEN`, `t = 46,0 s` `YELLOW 1/3`, `t = 47,0 s` `RED 2/3`, độ trễ đúng **2,0 s**).
 3. `test_parity_heavy_traffic_and_d2_t45`: `BASE_HEAVY` giữ `GREEN` tuyệt đối (0 cảnh báo Đỏ); `D2_T45` bật Đỏ với tần số dây `4030` nằm đúng dải `[0,70; 0,78] Hz`.
@@ -94,9 +99,9 @@ Bảng 2 và Bảng 3 tổng hợp số liệu chạy thực tế qua `BridgeEng
 **Bảng 2. Kết quả vận hành trực tuyến 4 kịch bản chuẩn Nhánh 1 qua `BridgeEngine` (`Standard`, `traffic_invariant`, `p99`)**
 
 | Kịch bản | Tải xe / Gió / Nhiệt độ | Cửa sổ Xanh / Vàng / Đỏ | Mốc chốt Đỏ | `OCSVM` `norm_score` (TB / Max) | `PCA` $\Phi$ Max | $f_{\text{cab,4030}}$ TB (Hz) |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
+|---|---|---:|---:|---:|---:|---:|
 | `BASE_HEAVY` (`BASE_001`) | 6 xe (2.014,9 kN) · 1,32 kN/m · 28,6 °C | **61 / 0 / 0** | Không | $-0{,}067$ / **0,521** | 0,490 | 0,8856 |
-| `TRANS_BASE_TO_D3_CUT` | 5 xe (1.584,5 kN) · 1,20 kN/m · 25,0 °C | 16 / 1 / **44** | **47,0 s** (trễ 2,0 s) | 1,129 / **1,601** | 68,514 | 0,8894\* |
+| `TRANS_BASE_TO_D3_CUT` | 5 xe (1.584,5 kN) · 1,20 kN/m · 25,0 °C | 16 / 1 / **44** | **47,0 s** (trễ 2,0 s) | 1,129 / **1,601** | 68,514 | 0,8894* |
 | `D1_T20` (`D1_T20_001`) | 2 xe (600,6 kN) · 2,06 kN/m · 29,4 °C | 6 / 3 / **52** | 31,0 s | 1,220 / **1,589** | 9,251 | **0,8351** |
 | `D2_T45` (`D2_T45_011`) | 6 xe (1.916,7 kN) · 1,88 kN/m · 16,0 °C | 0 / 1 / **60** | 31,0 s | 1,573 / **1,593** | 9,793 | **0,7366** |
 
@@ -105,7 +110,7 @@ Bảng 2 và Bảng 3 tổng hợp số liệu chạy thực tế qua `BridgeEng
 **Bảng 3. Diễn biến từng giây quanh thời điểm đứt dây `4030` ($t = 45{,}0\text{ s}$) trên `TRANS_BASE_TO_D3_CUT`**
 
 | Mốc thời gian $t$ (s) | Trạng thái đèn | Bộ lọc `k/m` | `OCSVM` `norm_score` | `PCA` $\Phi$ `norm_score` | `PCA` $Q$ `norm_score` | Ghi chú sự kiện |
-| ---: | --- | ---: | ---: | ---: | ---: | --- |
+|---:|---|---:|---:|---:|---:|---|
 | 43,0 | `GREEN` | 0/3 | 0,0787 | 0,0259 | 0,0010 | Cầu khai thác bình thường |
 | 44,0 | `GREEN` | 0/3 | $-0{,}0092$ | 0,0351 | 0,0763 | Cầu khai thác bình thường |
 | **45,0** | `GREEN` | 0/3 | 0,0202 | 0,0652 | 0,0931 | **Thời điểm đứt dây `4030`** |
@@ -113,6 +118,8 @@ Bảng 2 và Bảng 3 tổng hợp số liệu chạy thực tế qua `BridgeEng
 | **47,0** | **`RED`** | **2/3** | **1,3539** | **7,7958** | **3,3635** | **Chốt cảnh báo ĐỎ (độ trễ đúng 2,0 s)** |
 | 48,0 | `RED` | 3/3 | 1,3870 | 4,4023 | 2,1745 | Duy trì cảnh báo Đỏ bền vững |
 | 60,0 | `RED` | 3/3 | 1,5418 | 10,8260 | 11,6574 | Trạng thái hư hỏng ổn định |
+
+![Hình 5. So sánh luồng trực tuyến BASE_HEAVY và TRANS_BASE_TO_D3_CUT từ BridgeEngine](images_gd6/fig02_bridge_live_trans_vs_heavy.png)
 
 *Hình 5. Kết quả vận hành trực tiếp qua `BridgeEngine`: (A–B) `BASE_HEAVY` có 6 xe tải nặng (2.014,9 kN) nhưng `OCSVM` luôn dưới ngưỡng $\tau = 1{,}00$ (0 báo động Đỏ); (C–D) `TRANS_BASE_TO_D3_CUT` chuyển chính xác `GREEN` $\to$ `YELLOW` (46,0 s) $\to$ `RED` (47,0 s, trễ 2,0 s).*
 
@@ -122,7 +129,11 @@ Bảng 2 và Bảng 3 tổng hợp số liệu chạy thực tế qua `BridgeEng
 * **Tốc độ xử lý thời gian thực trên CPU:** Đo thực tế qua $n = 50$ chu kỳ liên tiếp sau *warm-up* (Hình 6B), trọn vẹn 1 chu kỳ (tiền xử lý + trích xuất 60 đặc trưng + tính phổ FFT + suy luận đồng thời 3 mô hình `ocsvm`, `pca_phi`, `pca_q`) chỉ mất trung bình **8,45 ms** ($\pm 0{,}68\text{ ms}$, trung vị **8,28 ms**, `p95 = 9,00 ms`, cực đại **12,28 ms**), tương đương **< 0,9%** quỹ thời gian $1\,000\text{ ms}$ của bước trượt $1\text{ Hz}$.
 * **Phát lại dữ liệu MEMS thực địa `WTG3` (`WTG3Replayer`):** Trên phân đoạn `holdout_then_shock` (1.153 cửa sổ, cấu hình `dyn17` + `ocsvm`, Hình 7), hệ thống quét qua toàn bộ **778 cửa sổ bình thường liên tục với 0 báo động giả (`FAR k=2/3 = 0,00%`)**, sau đó bật cảnh báo Đỏ trên **370/375 cửa sổ va đập lắp đặt (`Recall k=2/3 = 98,67%`;** 5 cửa sổ đầu tệp không bật ngay vì cơ chế reset bộ lọc `k=2/3` khi chuyển tệp đo, khớp hoàn toàn logic GĐ5). Trên phân đoạn `field_parked`, bộ lọc ghi nhận **101/219 cửa sổ Đỏ (46,12%)**.
 
+![Hình 6. Phổ FFT trực tuyến theo 4 kịch bản và phân bố thời gian xử lý CPU](images_gd6/fig03_bridge_fft_and_cpu.png)
+
 *Hình 6. (A) Phổ FFT trực tuyến dây `4030` do `BridgeEngine` gửi lên Dashboard; (B) Phân bố thời gian hoàn thành 1 chu kỳ suy luận đầy đủ trên CPU ($n = 50$ lượt, trung bình 8,45 ms).*
+
+![Hình 7. Phát lại luồng dữ liệu MEMS thực địa WTG3 qua /ws/wtg3](images_gd6/fig04_wtg3_replay_live.png)
 
 *Hình 7. Luồng phát lại `holdout_then_shock` trên Tab 2 (`WTG3Replayer`, `dyn17`, `ocsvm`): 778 cửa sổ bình thường đạt `FAR k=2/3 = 0,00%`, sau đó chuyển sang cảnh báo Đỏ rõ rệt khi gặp 375 cửa sổ va đập lắp đặt.*
 
