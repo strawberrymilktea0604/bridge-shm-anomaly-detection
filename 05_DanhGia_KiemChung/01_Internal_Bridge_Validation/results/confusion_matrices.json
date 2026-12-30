@@ -1,0 +1,618 @@
+{
+  "standard__no_redundant__pca_t2__p975": {
+    "window_cm": [
+      [
+        116,
+        10
+      ],
+      [
+        348,
+        352
+      ]
+    ],
+    "file_km_cm": [
+      [
+        16,
+        2
+      ],
+      [
+        45,
+        55
+      ]
+    ]
+  },
+  "standard__no_redundant__pca_t2__p99": {
+    "window_cm": [
+      [
+        120,
+        6
+      ],
+      [
+        384,
+        316
+      ]
+    ],
+    "file_km_cm": [
+      [
+        17,
+        1
+      ],
+      [
+        54,
+        46
+      ]
+    ]
+  },
+  "standard__no_redundant__pca_q__p975": {
+    "window_cm": [
+      [
+        120,
+        6
+      ],
+      [
+        371,
+        329
+      ]
+    ],
+    "file_km_cm": [
+      [
+        16,
+        2
+      ],
+      [
+        50,
+        50
+      ]
+    ]
+  },
+  "standard__no_redundant__pca_q__p99": {
+    "window_cm": [
+      [
+        123,
+        3
+      ],
+      [
+        391,
+        309
+      ]
+    ],
+    "file_km_cm": [
+      [
+        18,
+        0
+      ],
+      [
+        55,
+        45
+      ]
+    ]
+  },
+  "standard__no_redundant__pca_phi__p975": {
+    "window_cm": [
+      [
+        115,
+        11
+      ],
+      [
+        346,
+        354
+      ]
+    ],
+    "file_km_cm": [
+      [
+        15,
+        3
+      ],
+      [
+        40,
+        60
+      ]
+    ]
+  },
+  "standard__no_redundant__pca_phi__p99": {
+    "window_cm": [
+      [
+        117,
+        9
+      ],
+      [
+        359,
+        341
+      ]
+    ],
+    "file_km_cm": [
+      [
+        16,
+        2
+      ],
+      [
+        46,
+        54
+      ]
+    ]
+  },
+  "standard__no_redundant__mahalanobis__p975": {
+    "window_cm": [
+      [
+        116,
+        10
+      ],
+      [
+        349,
+        351
+      ]
+    ],
+    "file_km_cm": [
+      [
+        16,
+        2
+      ],
+      [
+        42,
+        58
+      ]
+    ]
+  },
+  "standard__no_redundant__mahalanobis__p99": {
+    "window_cm": [
+      [
+        116,
+        10
+      ],
+      [
+        364,
+        336
+      ]
+    ],
+    "file_km_cm": [
+      [
+        16,
+        2
+      ],
+      [
+        47,
+        53
+      ]
+    ]
+  },
+  "standard__no_redundant__isoforest__p975": {
+    "window_cm": [
+      [
+        121,
+        5
+      ],
+      [
+        522,
+        178
+      ]
+    ],
+    "file_km_cm": [
+      [
+        17,
+        1
+      ],
+      [
+        64,
+        36
+      ]
+    ]
+  },
+  "standard__no_redundant__isoforest__p99": {
+    "window_cm": [
+      [
+        123,
+        3
+      ],
+      [
+        602,
+        98
+      ]
+    ],
+    "file_km_cm": [
+      [
+        18,
+        0
+      ],
+      [
+        76,
+        24
+      ]
+    ]
+  },
+  "standard__no_redundant__ocsvm__p975": {
+    "window_cm": [
+      [
+        114,
+        12
+      ],
+      [
+        324,
+        376
+      ]
+    ],
+    "file_km_cm": [
+      [
+        16,
+        2
+      ],
+      [
+        37,
+        63
+      ]
+    ]
+  },
+  "standard__no_redundant__ocsvm__p99": {
+    "window_cm": [
+      [
+        121,
+        5
+      ],
+      [
+        373,
+        327
+      ]
+    ],
+    "file_km_cm": [
+      [
+        17,
+        1
+      ],
+      [
+        49,
+        51
+      ]
+    ]
+  },
+  "standard__no_redundant__autoencoder__p975": {
+    "window_cm": [
+      [
+        117,
+        9
+      ],
+      [
+        355,
+        345
+      ]
+    ],
+    "file_km_cm": [
+      [
+        17,
+        1
+      ],
+      [
+        44,
+        56
+      ]
+    ]
+  },
+  "standard__no_redundant__autoencoder__p99": {
+    "window_cm": [
+      [
+        118,
+        8
+      ],
+      [
+        380,
+        320
+      ]
+    ],
+    "file_km_cm": [
+      [
+        17,
+        1
+      ],
+      [
+        51,
+        49
+      ]
+    ]
+  },
+  "robust__no_redundant__pca_t2__p975": {
+    "window_cm": [
+      [
+        114,
+        12
+      ],
+      [
+        340,
+        360
+      ]
+    ],
+    "file_km_cm": [
+      [
+        16,
+        2
+      ],
+      [
+        42,
+        58
+      ]
+    ]
+  },
+  "robust__no_redundant__pca_t2__p99": {
+    "window_cm": [
+      [
+        120,
+        6
+      ],
+      [
+        383,
+        317
+      ]
+    ],
+    "file_km_cm": [
+      [
+        17,
+        1
+      ],
+      [
+        54,
+        46
+      ]
+    ]
+  },
+  "robust__no_redundant__pca_q__p975": {
+    "window_cm": [
+      [
+        122,
+        4
+      ],
+      [
+        372,
+        328
+      ]
+    ],
+    "file_km_cm": [
+      [
+        17,
+        1
+      ],
+      [
+        53,
+        47
+      ]
+    ]
+  },
+  "robust__no_redundant__pca_q__p99": {
+    "window_cm": [
+      [
+        123,
+        3
+      ],
+      [
+        383,
+        317
+      ]
+    ],
+    "file_km_cm": [
+      [
+        18,
+        0
+      ],
+      [
+        55,
+        45
+      ]
+    ]
+  },
+  "robust__no_redundant__pca_phi__p975": {
+    "window_cm": [
+      [
+        115,
+        11
+      ],
+      [
+        336,
+        364
+      ]
+    ],
+    "file_km_cm": [
+      [
+        15,
+        3
+      ],
+      [
+        41,
+        59
+      ]
+    ]
+  },
+  "robust__no_redundant__pca_phi__p99": {
+    "window_cm": [
+      [
+        117,
+        9
+      ],
+      [
+        357,
+        343
+      ]
+    ],
+    "file_km_cm": [
+      [
+        16,
+        2
+      ],
+      [
+        46,
+        54
+      ]
+    ]
+  },
+  "robust__no_redundant__mahalanobis__p975": {
+    "window_cm": [
+      [
+        116,
+        10
+      ],
+      [
+        342,
+        358
+      ]
+    ],
+    "file_km_cm": [
+      [
+        16,
+        2
+      ],
+      [
+        40,
+        60
+      ]
+    ]
+  },
+  "robust__no_redundant__mahalanobis__p99": {
+    "window_cm": [
+      [
+        116,
+        10
+      ],
+      [
+        363,
+        337
+      ]
+    ],
+    "file_km_cm": [
+      [
+        16,
+        2
+      ],
+      [
+        46,
+        54
+      ]
+    ]
+  },
+  "robust__no_redundant__isoforest__p975": {
+    "window_cm": [
+      [
+        121,
+        5
+      ],
+      [
+        522,
+        178
+      ]
+    ],
+    "file_km_cm": [
+      [
+        17,
+        1
+      ],
+      [
+        64,
+        36
+      ]
+    ]
+  },
+  "robust__no_redundant__isoforest__p99": {
+    "window_cm": [
+      [
+        123,
+        3
+      ],
+      [
+        602,
+        98
+      ]
+    ],
+    "file_km_cm": [
+      [
+        18,
+        0
+      ],
+      [
+        76,
+        24
+      ]
+    ]
+  },
+  "robust__no_redundant__ocsvm__p975": {
+    "window_cm": [
+      [
+        116,
+        10
+      ],
+      [
+        332,
+        368
+      ]
+    ],
+    "file_km_cm": [
+      [
+        16,
+        2
+      ],
+      [
+        40,
+        60
+      ]
+    ]
+  },
+  "robust__no_redundant__ocsvm__p99": {
+    "window_cm": [
+      [
+        123,
+        3
+      ],
+      [
+        380,
+        320
+      ]
+    ],
+    "file_km_cm": [
+      [
+        18,
+        0
+      ],
+      [
+        53,
+        47
+      ]
+    ]
+  },
+  "robust__no_redundant__autoencoder__p975": {
+    "window_cm": [
+      [
+        117,
+        9
+      ],
+      [
+        367,
+        333
+      ]
+    ],
+    "file_km_cm": [
+      [
+        17,
+        1
+      ],
+      [
+        49,
+        51
+      ]
+    ]
+  },
+  "robust__no_redundant__autoencoder__p99": {
+    "window_cm": [
+      [
+        117,
+        9
+      ],
+      [
+        387,
+        313
+      ]
+    ],
+    "file_km_cm": [
+      [
+        17,
+        1
+      ],
+      [
+        54,
+        46
+      ]
+    ]
+  }
+}

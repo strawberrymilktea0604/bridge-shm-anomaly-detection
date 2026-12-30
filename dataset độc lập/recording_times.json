@@ -1,0 +1,20 @@
+{
+  "description": "End time of every tower-top accelerometer recording, local time (UTC+7). Start times are encoded in the file names. Values are the file modification times stored in the original data archive plus the authors' clock correction of 2 days 01:33:16. On 2026-12-08 names and end times were moved a further 5 minutes earlier, after matching the gearbox-mesh tone with SCADA rotor speed minute by minute.",
+  "end_time": {
+    "accel_20250716_043000.csv": "2025-07-16 04:30:22",
+    "accel_20250716_043116.csv": "2025-07-16 06:13:32",
+    "accel_20250716_061333.csv": "2025-07-16 07:32:34",
+    "accel_20250716_073151.csv": "2025-07-16 07:38:48",
+    "accel_20250716_073903.csv": "2025-07-16 09:22:28",
+    "accel_20250716_092229.csv": "2025-07-16 11:07:50",
+    "accel_20250716_110750.csv": "2025-07-16 12:53:34",
+    "accel_20250716_125334.csv": "2025-07-16 14:38:56",
+    "accel_20250716_143856.csv": "2025-07-16 16:25:08",
+    "accel_20250716_162508.csv": "2025-07-16 18:10:48",
+    "accel_20250716_181049.csv": "2025-07-16 19:56:20",
+    "accel_20250716_195620.csv": "2025-07-16 21:42:14",
+    "accel_20250716_214215.csv": "2025-07-16 23:26:56",
+    "accel_20250716_232657.csv": "2025-07-17 01:10:52"
+  },
+  "shift_applied_min": -5
+}
